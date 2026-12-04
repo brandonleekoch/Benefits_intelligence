@@ -1,0 +1,25 @@
+[project]
+name = "benefits-intelligence"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["duckdb==1.4.4"]
+
+[project.scripts]
+benefits-intelligence = "benefits_intelligence.cli:main"
+
+[dependency-groups]
+dev = ["pytest==8.4.2", "ruff==0.14.14"]
+
+[build-system]
+requires = ["hatchling==1.28.0"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/benefits_intelligence"]

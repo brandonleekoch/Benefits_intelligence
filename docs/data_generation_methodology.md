@@ -1,0 +1,11 @@
+# Generation methodology
+
+Profiles specify scale, history start, history length, seed and anomaly frequencies. Independent seeded draws in ordered SQL constructs determine employment, elections and events. Output exports sort by contract keys. Identical runs use the same simulated delivery clock. Wall time is measured outside the reproducible datasets.
+
+Intervals are half-open, [effective, expiration). A null expiration denotes an open interval when the dataset permits it. The simulated observation window clips generated coverage. Monthly payroll splits use integer division with the remainder allocated to the second installment. Dates are business dates. Event, creation, update, generation and receipt timestamps describe different stages of system knowledge.
+
+The clean reference and raw deliveries are separate. Raw discrepancies are applied during export. Known imperfections include missing or repeated deliveries, schema drift, incorrect keys or amounts, missing records and retroactive notices. A local truth artifact records the scenario and affected file. Anomaly counts are limited by eligible records and deliveries.
+
+The first incremental batch can include records effective before the observation window, including prior hires and employer onboarding. Workforce and dependent master snapshots expose the simulated population, including historical termination and dependent end dates. Use the event feeds for point-in-time analysis. Posting datasets include one trailing reporting period for prior-period adjustments. A source's empty scheduled file indicates an empty batch. The election history can have multiple decisions at one employee-benefit's grain over time, including waived decisions. A corrected election keeps the prior file and carries the original effective date with a later recorded timestamp.
+
+The bulk carrier files begin with rate version 1 and bill adjustments in the following period. In the clean reference, payroll represents the final allocation of each month's obligation across two checks. Payroll reversals are shown separately as later cash activity. Scenario fixtures illustrate a stale carrier roster and invoice around a late HRIS termination. The bulk delayed-termination rule delays the HRIS delivery itself.

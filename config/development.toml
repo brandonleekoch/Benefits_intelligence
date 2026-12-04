@@ -1,0 +1,28 @@
+seed = 41027
+employers = 25
+employees = 10000
+carriers = 8
+months = 12
+start = 2023-01-01
+output = "data/development"
+
+[anomalies]
+duplicate_record = 1
+duplicate_file = 1
+missing_file = 1
+late_file = 1
+missing_field = 1
+invalid_identifier = 1
+unknown_plan = 1
+incorrect_tier = 1
+incorrect_rate = 1
+missing_enrollment = 1
+unexpected_coverage = 1
+delayed_termination = 1
+retroactive_election = 1
+incorrect_billing = 1
+missing_deduction = 1
+duplicate_invoice_line = 1
+schema_change = 1
+incorrect_date = 1
+conflicting_version = 1

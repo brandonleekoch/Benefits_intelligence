@@ -1,0 +1,27 @@
+{
+  "clean": {
+    "base_cents": 56000, "employer_percent": 80, "employer_cents": 44800,
+    "employee_cents": 11200, "employee_installments": [5600, 5600], "carrier_invoice_cents": 56000
+  },
+  "retroactive": {
+    "versions": [
+      {"election_id": 101, "record_version": 1, "effective_on": "2023-03-01", "recorded_at": "2023-03-02", "tier": "employee", "premium_cents": 56000},
+      {"election_id": 101, "record_version": 2, "effective_on": "2023-03-01", "recorded_at": "2023-04-08", "tier": "family", "premium_cents": 126000}
+    ],
+    "prior_invoice_cents": 56000, "expected_delta_cents": 70000
+  },
+  "termination": {
+    "employment_end_exclusive": "2023-03-01", "coverage_end_exclusive": "2023-03-01",
+    "march_invoice_cents": 56000, "invoice_issued_at": "2023-04-03", "termination_recorded_at": "2023-04-10"
+  },
+  "duplicate": {"origin": "carrier_lines-2023-03-01", "replay": "carrier_lines-2023-03-01-retry", "body": "coverage_id,amount_cents\n101,56000\n"},
+  "premium_discrepancy": {
+    "rates": [
+      {"effective_on": "2023-01-01", "expires_on": "2023-07-01", "amount_cents": 56000},
+      {"effective_on": "2023-07-01", "expires_on": "2024-01-01", "amount_cents": 58500}
+    ],
+    "service_month": "2023-07-01", "invoice_cents": 56000, "expected_delta_cents": 2500
+  },
+  "missing": {"expected": ["elections-2023-03-01", "elections-2023-04-01"], "observed": ["elections-2023-04-01"]},
+  "schema_change": {"expected_version": 1, "observed_version": 2, "extra_field": "routing_code"}
+}
