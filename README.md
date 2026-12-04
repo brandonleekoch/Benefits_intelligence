@@ -78,3 +78,29 @@ Start with the [hands-on SQL lab](docs/learning/milestone_01.md), [source contra
 ## Limitations
 
 The model uses month-boundary coverage, flat synthetic rates within a tier, semi-monthly payroll and simplified employer fee arrangements. Workforce master extracts summarize the generated population. Employment and enrollment event feeds carry historical effective and recorded times. Eligibility and billing behavior are illustrative. Local validation checks the model, manifest integrity and known controlled imperfections. The local ingestion controller uses committed filesystem paths and a single PostgreSQL writer at a time. Managed publication and production reconciliation are later work. Hosted GitHub Actions is deferred under the account allowance and the included workflow runs only when manually dispatched.
+
+## Milestone 3
+
+The local PostgreSQL warehouse loads committed staged records from all six source systems into 29 source-aligned tables. Versioned elections, coverage, employment events and premium rates support effective-date and source-knowledge reporting. PostgreSQL bulk COPY and checkpoint transactions support incremental loading, replay, and auditable recovery. Dependency resolution preserves the original receipt and keeps unresolved records visible. Monetary values remain integer cents.
+
+The [warehouse architecture](docs/warehouse_architecture.md) explains the trust boundary and [data dictionary](docs/warehouse_data_dictionary.md) lists table grains, keys, and lineage. The [Snowflake plan and SQL templates](docs/snowflake_integration.md) are ready for authorized testing. Live Snowflake deployment requires separate approval.
+
+### Run the local warehouse
+
+Set `BENEFITS_LEDGER_DSN` to the Milestone 2 database after staging a profile. Set `BENEFITS_WAREHOUSE_DSN` to another local PostgreSQL database. Use a dedicated database per profile.
+
+```sh
+uv sync --locked --extra ingestion
+uv run --locked --extra ingestion benefits-intelligence warehouse init
+uv run --locked --extra ingestion benefits-intelligence warehouse load
+uv run --locked --extra ingestion benefits-intelligence warehouse resolve
+uv run --locked --extra ingestion benefits-intelligence warehouse validate
+uv run --locked --extra ingestion benefits-intelligence warehouse report
+psql "$BENEFITS_WAREHOUSE_DSN" -v ON_ERROR_STOP=1 -f sql/warehouse_examples.sql
+```
+
+Use `load --checkpoint UUID` to replay one verified bundle, `load --replay` to check already settled inputs, or repeat `--dataset` to limit the load. Use `--published-before` to cap the selected publication checkpoints and `resolve --known-at` to evaluate dependencies at a receipt cutoff. Re-run loading after an interrupted transaction. The code retains failure attempts and reads only committed staging pointers.
+
+The local warehouse reconciled 44,505 small-profile rows and 1,915,868 development-profile rows to committed staging lineage. Representative enterprise loading covered selected datasets across all six sources. The [implementation report](reports/milestone_03.md) records exact coverage, unresolved dependencies, benchmark results, local constraints and validation commands. The [warehouse SQL learning lab](docs/learning/milestone_03.md) includes twelve exercises and worked solutions.
+
+The historical queries cover selected source entities. The warehouse retains observed invoices and unresolved dependency evidence for later reconciliation. Dimensional marts, dbt models and live cloud deployment are future work.

@@ -12,9 +12,12 @@ from .settings import Settings
 
 
 def main() -> int:
-    if sys.argv[1:2] == ["ingestion"]:
+    if sys.argv[1:2] in (["ingestion"], ["warehouse"]):
         try:
-            from .ingestion.cli import main as ingestion_main
+            if sys.argv[1] == "warehouse":
+                from .warehouse.cli import main as subcommand
+            else:
+                from .ingestion.cli import main as subcommand
         except ModuleNotFoundError as exc:
             if exc.name != "psycopg":
                 raise
@@ -23,7 +26,7 @@ def main() -> int:
                 file=sys.stderr,
             )
             return 1
-        return ingestion_main(sys.argv[2:])
+        return subcommand(sys.argv[2:])
     parser = argparse.ArgumentParser(prog="benefits-intelligence")
     parser.add_argument("command", choices=("generate", "validate", "profile"))
     parser.add_argument("--config", type=Path, required=True)
