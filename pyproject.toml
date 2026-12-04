@@ -4,6 +4,9 @@ version = "0.1.0"
 requires-python = ">=3.12,<3.13"
 dependencies = ["duckdb==1.4.4"]
 
+[project.optional-dependencies]
+ingestion = ["pyspark==3.5.4", "psycopg[binary]==3.2.13"]
+
 [project.scripts]
 benefits-intelligence = "benefits_intelligence.cli:main"
 

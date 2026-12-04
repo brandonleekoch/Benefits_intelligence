@@ -12,6 +12,18 @@ from .settings import Settings
 
 
 def main() -> int:
+    if sys.argv[1:2] == ["ingestion"]:
+        try:
+            from .ingestion.cli import main as ingestion_main
+        except ModuleNotFoundError as exc:
+            if exc.name != "psycopg":
+                raise
+            print(
+                "Install ingestion dependencies with uv sync --locked --extra ingestion",
+                file=sys.stderr,
+            )
+            return 1
+        return ingestion_main(sys.argv[2:])
     parser = argparse.ArgumentParser(prog="benefits-intelligence")
     parser.add_argument("command", choices=("generate", "validate", "profile"))
     parser.add_argument("--config", type=Path, required=True)
