@@ -178,20 +178,31 @@ def test_incremental_replay_and_recovery(spark, ledger, tmp_path):
             (6, "2022-01-01", "Quoted, employer"),
         ],
     )
-    manifests(root, [expected(), expected(late_id)], [initial])
+    future = {**expected("employers-future"), "scheduled_at": "2023-03-04T12:00:00Z"}
+    manifests(root, [expected(), expected(late_id), future], [initial])
     lock(ledger)
     bind_workspace(ledger, root, output)
     catalog = contracts()
 
     def process(**kwargs):
-        register(ledger, root, catalog)
+        register(ledger, root, catalog, cutoff=kwargs.get("cutoff"))
         return ingest(spark, ledger, catalog, root, output, **kwargs)
 
-    assert process()["attempted_files"] == 1
+    register(ledger, root, catalog, cutoff=instant("2023-02-01T00:00:00Z"))
+    assert (
+        dict(
+            ledger.execute(
+                "SELECT file_id, status FROM delivery_status WHERE file_id=%s", (future["file_id"],)
+            ).fetchone()
+        )["status"]
+        == "expected"
+    )
+    assert process(cutoff=instant("2023-02-01T00:00:00Z"))["attempted_files"] == 1
     first = validate_staging(ledger)
     assert first["outcomes"] == {"accepted": 2, "quarantine": 5, "suppressed": 1}
     assert {row["status"]: row["files"] for row in summary(ledger)["schedule"]} == {
         "missing": 1,
+        "expected": 1,
         "partially_accepted": 1,
     }
     assert process(file_id=original)["attempted_files"] == 0

@@ -43,7 +43,9 @@ def summary(db):
     failures = db.execute(
         "SELECT count(*) AS attempts FROM processing_attempts WHERE status='failed'"
     ).fetchone()
+    workspace = db.execute("SELECT observation_cutoff FROM workspace").fetchone()
     return {
+        "observation_cutoff": workspace["observation_cutoff"] if workspace else None,
         "expected_files": sum(row["files"] for row in expected),
         "schedule": expected,
         "files": results,

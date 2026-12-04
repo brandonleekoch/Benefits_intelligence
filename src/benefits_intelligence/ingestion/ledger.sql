@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS workspace (
     input_root text NOT NULL,
     output_root text NOT NULL
 );
+ALTER TABLE workspace ADD COLUMN IF NOT EXISTS observation_cutoff timestamptz;
 CREATE TABLE IF NOT EXISTS schema_versions (
     dataset text NOT NULL,
     version integer NOT NULL CHECK (version > 0),
@@ -97,9 +98,11 @@ CREATE TABLE IF NOT EXISTS validation_errors (
     UNIQUE NULLS NOT DISTINCT (file_id, attempt_id, path, rule, description)
 );
 CREATE OR REPLACE VIEW delivery_status AS
-SELECT e.*, CASE WHEN o.file_id IS NULL AND e.scheduled_at>now() THEN 'expected'
+SELECT e.*, CASE WHEN o.file_id IS NULL AND e.scheduled_at>cutoff.at THEN 'expected'
                  ELSE coalesce(o.status, 'missing') END AS status
-FROM expected_deliveries e LEFT JOIN observed_files o ON o.file_id=e.file_id;
+FROM expected_deliveries e
+CROSS JOIN (SELECT coalesce((SELECT observation_cutoff FROM workspace),now()) AS at) cutoff
+LEFT JOIN observed_files o ON o.file_id=e.file_id AND o.received_at<=cutoff.at;
 CREATE OR REPLACE VIEW file_lineage AS
 SELECT a.file_id,o.path,o.checksum,o.supersedes_id,o.received_at,a.run_id,a.attempt_id,a.status,
        c.bundle_path,m.input_records,m.accepted,m.quarantined,m.suppressed,m.deferred

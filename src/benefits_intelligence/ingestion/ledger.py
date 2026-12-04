@@ -202,3 +202,4 @@ def register(db, root, catalog, cutoff=None):
                 "unexpected_file",
                 "File has no observed manifest entry",
             )
+    db.execute("UPDATE workspace SET observation_cutoff=%s", (cutoff,))
