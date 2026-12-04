@@ -37,6 +37,8 @@ uv run --locked --extra ingestion python ingestion/workbook.py data/small
 
 Use `--cutoff` to register and process a prefix of receipt time, and repeat with a later cutoff to include new or late deliveries. Use `--batch-size`, `--max-files` or `--dataset` to bound work. Re-running a profile processes pending and previously failed files. Use `ingestion replay --file-id ID` with the same roots to retry one file. Replay of an already committed file leaves staging unchanged. Corrected raw files get new IDs and reference their predecessors. File-level evidence is in the ledger. Row evidence is in committed `_outcome=quarantine` and `_outcome=deferred` partitions. Use a separate disposable database for each profile and for integration testing.
 
+Local validation classified 55,161 small-profile records and 1,988,669 development-profile records. Both complete profile runs passed lineage and row-count reconciliation. All 23 tests and ten workbook exercises passed on the local PostgreSQL and Spark stack. The measured end-to-end run times were 121 seconds for small and 310 seconds for development while other validation ran on the same machine. Enterprise was exercised on a bounded receipt prefix.
+
 Use `BENEFITS_TEST_LEDGER_DSN` to enable the test fixture that creates and drops a scratch PostgreSQL database, and run `uv run --locked --extra ingestion pytest`. The [Milestone 2 report](reports/milestone_02.md) records counts, timings, local validations, constraints and the tested commit. The [Spark and PostgreSQL lab](docs/learning/milestone_02.md) includes ten executable exercises.
 
 
