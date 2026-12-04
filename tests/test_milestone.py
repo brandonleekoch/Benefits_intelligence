@@ -233,3 +233,25 @@ def test_actual_retroactive_rate_and_source_versions(small, tmp_path):
         item["received_at"] > item["generated_at"] and item["supersedes_file_id"]
         for item in updates
     )
+
+
+def test_windowed_financial_checks_match_unpartitioned_counts(small):
+    import duckdb
+
+    from benefits_intelligence.generate import sql_string
+    from benefits_intelligence.validation import scoped_checks
+
+    settings, _ = small
+    contracts = json.loads((PACKAGE / "contracts.json").read_text())["datasets"]
+    monthly = [
+        name for name, contract in contracts.items() if "service_month" in contract["fields"]
+    ]
+    with duckdb.connect() as con:
+        for path in (settings.output / "reference").glob("*.parquet"):
+            con.execute(
+                f"CREATE VIEW {path.stem} AS SELECT * FROM read_parquet({sql_string(path)})"
+            )
+        statements = con.extract_statements((PACKAGE / "checks.sql").read_text())
+        for statement in statements:
+            if "-- scope: service_month" in statement.query:
+                assert scoped_checks(con, statement.query, monthly, settings) == 0

@@ -4,7 +4,7 @@ import csv
 import json
 import tempfile
 from collections import Counter, defaultdict
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import duckdb
@@ -30,7 +30,52 @@ def verify_file(path, item):
     require(checksum(path) == item["sha256"], f"Checksum mismatch: {path}")
 
 
-def verify_reference(con, out, reference, contracts):
+def check_windows(settings):
+    first = settings.start
+    for _ in range(settings.months):
+        end = month_after(first)
+        yield first, end
+        first = end
+
+
+def window_predicate(first: date, end: date):
+    return f"service_month >= DATE '{first}' AND service_month < DATE '{end}'"
+
+
+def reference_counts(con, dataset, keys, invalid, windows):
+    counts = [0, 0, 0]
+    for predicate in windows:
+        query = (
+            f"SELECT count(*), count(DISTINCT ({keys})), "
+            f"count(*) FILTER (WHERE {invalid}) FROM {dataset} child WHERE {predicate}"
+        )
+        found = con.execute(query).fetchone()
+        counts = [left + right for left, right in zip(counts, found, strict=True)]
+    return tuple(counts)
+
+
+def scoped_checks(con, query, monthly_tables, settings):
+    lines = query.strip().splitlines()
+    label = lines[0]
+    if len(lines) < 2 or lines[1] != "-- scope: service_month":
+        return con.execute(query).fetchone()[0]
+    body = "\n".join(lines[2:]).lstrip()
+    failures = 0
+    for first, end in check_windows(settings):
+        predicate = window_predicate(first, end)
+        aliases = ", ".join(
+            f"{table} AS (SELECT * FROM main.{table} WHERE {predicate})" for table in monthly_tables
+        )
+        scoped = (
+            f"WITH {aliases}, {body[5:]}" if body.startswith("WITH ") else f"WITH {aliases} {body}"
+        )
+        failures += con.execute(scoped).fetchone()[0]
+        if failures:
+            raise ValueError(f"{label}: {failures} violations in {first}")
+    return failures
+
+
+def verify_reference(con, out, reference, contracts, settings):
     require(set(reference) == set(REFERENCE_KEYS), "Unexpected reference datasets")
     for dataset, item in reference.items():
         path = out / "reference" / f"{dataset}.parquet"
@@ -62,18 +107,31 @@ def verify_reference(con, out, reference, contracts):
                     f"(SELECT 1 FROM {target} parent WHERE parent.{column}=child.{name})"
                 )
         invalid = " OR ".join(f"({condition})" for condition in conditions)
-        counts = con.execute(
-            f"SELECT count(*), count(DISTINCT ({keys})), "
-            f"count(*) FILTER (WHERE {invalid}) FROM {dataset} child"
-        ).fetchone()
+        windows = ["TRUE"]
+        if item["rows"] > 8_000_000 and "service_month" in REFERENCE_KEYS[dataset].split():
+            windows = [window_predicate(first, end) for first, end in check_windows(settings)]
+        try:
+            counts = reference_counts(con, dataset, keys, invalid, windows)
+        except duckdb.Error as exc:
+            raise ValueError(f"{dataset} reference contract: {exc}") from exc
         require(
             counts == (item["rows"], item["rows"], 0),
             f"{dataset}: count, key or contract failure {counts}",
         )
         checks += 1
+    monthly_tables = [
+        name for name, contract in contracts.items() if "service_month" in contract["fields"]
+    ]
     for statement in con.extract_statements((PACKAGE / "checks.sql").read_text()):
-        count = con.execute(statement.query).fetchone()[0]
-        require(count == 0, f"{statement.query.strip().splitlines()[0]}: {count} violations")
+        label = statement.query.strip().splitlines()[0]
+        try:
+            if reference["payroll_items"]["rows"] > 8_000_000:
+                count = scoped_checks(con, statement.query, monthly_tables, settings)
+            else:
+                count = con.execute(statement.query).fetchone()[0]
+        except duckdb.Error as exc:
+            raise ValueError(f"{label}: {exc}") from exc
+        require(count == 0, f"{label}: {count} violations")
         checks += 1
     return checks
 
@@ -253,9 +311,16 @@ def inspect(settings: Settings, *, profile=False):
     raw_queries = defaultdict(list)
     with (
         tempfile.TemporaryDirectory(prefix="benefits-validation-") as temp,
-        duckdb.connect(config={"threads": 4, "memory_limit": "4GB", "temp_directory": temp}) as con,
+        duckdb.connect(
+            config={
+                "threads": 4,
+                "memory_limit": "4GB",
+                "temp_directory": temp,
+                "preserve_insertion_order": False,
+            }
+        ) as con,
     ):
-        checks = verify_reference(con, out, generation["reference"], contracts)
+        checks = verify_reference(con, out, generation["reference"], contracts, settings)
         baseline = baseline_counts(con, settings)
         for item in arrivals:
             file_id = item["file_id"]

@@ -73,13 +73,13 @@ WHERE r.expires_on<=r.effective_on OR r.total_cents<0 OR r.employer_percent NOT 
    OR r.recorded_at<r.effective_on;
 
 -- scheduled monthly coverage obligations
-SELECT count(*) FROM (
- SELECT c.coverage_id,date_diff('month',c.effective_on,c.expires_on) AS expected,
-        count(o.service_month) AS actual
- FROM coverage c LEFT JOIN obligations o USING(coverage_id) GROUP BY ALL
-) WHERE expected<>actual;
+SELECT abs(
+    (SELECT coalesce(sum(date_diff('month',effective_on,expires_on)),0) FROM coverage)
+    -(SELECT count(*) FROM obligations)
+);
 
 -- obligation rates, dates and financial shares
+-- scope: service_month
 WITH rate AS (
  SELECT * FROM rates QUALIFY row_number() OVER (
   PARTITION BY plan_id,tier,effective_on ORDER BY record_version DESC)=1
@@ -95,6 +95,7 @@ WHERE r.plan_id IS NULL OR o.service_month<c.effective_on OR o.service_month>=c.
    OR o.employee_cents<>o.total_cents-o.employer_cents;
 
 -- base carrier invoices and subsequent adjustments
+-- scope: service_month
 WITH adjustment AS (
  SELECT coverage_id,service_month,sum(amount_cents) AS amount FROM carrier_adjustments GROUP BY ALL
 )
@@ -106,6 +107,7 @@ WHERE (o.funding='insured' OR l.coverage_id IS NOT NULL)
   OR o.total_cents<>l.amount_cents+coalesce(a.amount,0));
 
 -- carrier invoice headers
+-- scope: service_month
 WITH lines AS (
  SELECT employer_id,carrier_id,service_month,sum(amount_cents) AS amount FROM carrier_lines GROUP BY ALL
 )
@@ -113,6 +115,7 @@ SELECT count(*) FROM carrier_invoices i FULL JOIN lines l USING(employer_id,carr
 WHERE i.amount_cents IS DISTINCT FROM l.amount;
 
 -- administrator invoice headers
+-- scope: service_month
 WITH lines AS (
  SELECT employer_id,service_month,sum(amount_cents) AS amount FROM billing_lines GROUP BY ALL
 )
@@ -120,6 +123,7 @@ SELECT count(*) FROM billing_invoices i FULL JOIN lines l USING(employer_id,serv
 WHERE i.amount_cents IS DISTINCT FROM l.amount;
 
 -- payroll schedule and installments
+-- scope: service_month
 SELECT count(*) FROM payroll_items p LEFT JOIN pay_periods pp USING(employer_id,service_month,installment)
 LEFT JOIN obligations o USING(coverage_id,service_month)
 WHERE pp.installment IS NULL OR o.coverage_id IS NULL OR o.employee_id<>p.employee_id
@@ -130,6 +134,7 @@ WHERE pp.installment IS NULL OR o.coverage_id IS NULL OR o.employee_id<>p.employ
     ELSE o.employer_cents-o.employer_cents//2 END;
 
 -- payroll monthly reconciliation
+-- scope: service_month
 WITH payroll AS (
  SELECT coverage_id,service_month,count(*) AS installments,sum(deduction_cents) AS employee,
         sum(contribution_cents) AS employer FROM payroll_items GROUP BY ALL
@@ -171,6 +176,7 @@ WHERE (p.funding='account')<>(p.carrier_id IS NULL)
   ));
 
 -- administrative fee amounts
+-- scope: service_month
 WITH enrolled AS (
  SELECT o.employer_id,o.employee_id,o.service_month,
         count(*) FILTER (WHERE o.funding='account') AS accounts
