@@ -1,6 +1,6 @@
 # Roadmap
 
-1. Synthetic sources, contracts, validation and SQL learning exercises.
-2. Local ingestion into PostgreSQL with immutable file registration, idempotent loads, schema drift quarantine and fixture-based reconciliation.
-3. Dimensional and bitemporal dbt models with reconciliation and operational quality measures.
-4. Optional AWS S3, Glue/PySpark, Snowflake and QuickSight integration when separately authorized.
+1. Synthetic source systems, versioned contracts and initial SQL lab.
+2. Local Spark staging and quarantine with a PostgreSQL control ledger, idempotent incremental processing and a Glue-compatible transformation entry point.
+3. Build PostgreSQL dimensional and bitemporal models over committed staging. Begin fixture-driven financial and coverage reconciliation and track unresolved references over time.
+4. Integrate dbt Core and add Snowflake, S3, Glue deployment and QuickSight when separately authorized.

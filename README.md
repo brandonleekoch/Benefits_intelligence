@@ -12,6 +12,34 @@ Versioned contracts define file schemas and candidate keys. Expected and observe
 
 Python 3.12, uv and DuckDB support local generation and validation. Ruff and pytest support development. The planned platform uses PostgreSQL for local warehouse development and Amazon S3, AWS Glue, PySpark, Snowflake, dbt Core and Amazon QuickSight for later milestones. See the [architecture and diagram](docs/architecture.md) and [roadmap](docs/roadmap.md).
 
+## Milestone 2
+
+Local ingestion uses PostgreSQL 16 for delivery registration, attempts and committed checkpoints. PySpark 3.5.4 on Java 17 processes CSV, JSON Lines and Parquet in batches. It preserves source versions and lineage, enforces contracts, suppresses replays, quarantines technical defects and defers unresolved references. [Ingestion architecture](docs/ingestion_architecture.md) documents the processing model and all 19 anomaly outcomes. The [Glue 5.0 entry point and deployment design](docs/aws_glue_integration.md) are prepared for future managed validation.
+
+### Run local ingestion
+
+Use an existing PostgreSQL 16 instance or run a disposable local container. Set Java 17 as `JAVA_HOME` and point `BENEFITS_LEDGER_DSN` at a dedicated database using your local credentials. The ledger binds each database to one input and output root. Keep passwords in your environment or PostgreSQL service configuration.
+
+```sh
+# Optional local database. Set POSTGRES_PASSWORD with a local secret first.
+docker run -d --name benefits-postgres --env POSTGRES_PASSWORD \
+  -p 127.0.0.1:55432:5432 postgres:16-alpine
+# Set BENEFITS_LEDGER_DSN for that server or your existing instance.
+uv sync --locked --extra ingestion
+uv run --locked --extra ingestion benefits-intelligence generate --config config/small.toml
+uv run --locked --extra ingestion benefits-intelligence ingestion init
+uv run --locked --extra ingestion benefits-intelligence ingestion register --input data/small --output data/staging/small
+uv run --locked --extra ingestion benefits-intelligence ingestion run --input data/small --output data/staging/small
+uv run --locked --extra ingestion benefits-intelligence ingestion report
+uv run --locked --extra ingestion benefits-intelligence ingestion validate
+uv run --locked --extra ingestion python ingestion/workbook.py data/small
+```
+
+Use `--cutoff` to register and process a prefix of receipt time, and repeat with a later cutoff to include new or late deliveries. Use `--batch-size`, `--max-files` or `--dataset` to bound work. Re-running a profile processes pending and previously failed files. Use `ingestion replay --file-id ID` with the same roots to retry one file. Replay of an already committed file leaves staging unchanged. Corrected raw files get new IDs and reference their predecessors. File-level evidence is in the ledger. Row evidence is in committed `_outcome=quarantine` and `_outcome=deferred` partitions. Use a separate disposable database for each profile and for integration testing.
+
+Use `BENEFITS_TEST_LEDGER_DSN` to enable the test fixture that creates and drops a scratch PostgreSQL database, and run `uv run --locked --extra ingestion pytest`. The [Milestone 2 report](reports/milestone_02.md) records counts, timings, local validations, constraints and the tested commit. The [Spark and PostgreSQL lab](docs/learning/milestone_02.md) includes ten executable exercises.
+
+
 ## Reproduce locally
 
 From the repository root with uv and Python 3.12 available:
@@ -47,4 +75,4 @@ Start with the [hands-on SQL lab](docs/learning/milestone_01.md), [source contra
 
 ## Limitations
 
-The model uses month-boundary coverage, flat synthetic rates within a tier, semi-monthly payroll and simplified employer fee arrangements. Workforce master extracts summarize the generated population. Employment and enrollment event feeds carry historical effective and recorded times. Eligibility and billing behavior are illustrative. Local validation checks the model, manifest integrity and known controlled imperfections. A production ingestion and reconciliation engine is a later milestone. Hosted GitHub Actions is deferred under the account allowance and the included workflow runs only when manually dispatched.
+The model uses month-boundary coverage, flat synthetic rates within a tier, semi-monthly payroll and simplified employer fee arrangements. Workforce master extracts summarize the generated population. Employment and enrollment event feeds carry historical effective and recorded times. Eligibility and billing behavior are illustrative. Local validation checks the model, manifest integrity and known controlled imperfections. The local ingestion controller uses committed filesystem paths and a single PostgreSQL writer at a time. Managed publication and production reconciliation are later work. Hosted GitHub Actions is deferred under the account allowance and the included workflow runs only when manually dispatched.
