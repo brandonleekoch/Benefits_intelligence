@@ -1,0 +1,13 @@
+# Business domain
+
+A fictional independent administrator receives employment changes, administers benefit elections, exchanges coverage with carriers, bills employers for services, and supports payroll deductions. HRIS owns employment and organization. Enrollment owns elections and eligibility decisions. Carriers own their own rosters and invoices. Administration billing owns service charges. Payroll owns deductions and contributions. Operations owns cases and their status history.
+
+Employers have January plan years, monthly carrier bills, semi-monthly payroll and per-enrolled-employee administration fees. Employment changes and coverage are modeled at monthly boundaries. Initial and annual enrollments, waivers, qualifying events and terminations determine coverage. Dependents can be covered under medical, dental and vision when the associated election uses a family tier. HSA and FSA are modeled as separate account elections. The model excludes simultaneous HSA and general-purpose FSA participation.
+
+Rated coverage costs are assessed on the first day of the month, without proration. Payroll splits each month's member and employer shares into two installments. Credits and debits for prior periods are reported separately by service and posting month. Administrative fees and account contributions are separate financial categories. These are simplified fictional work rules with no claim of regulatory compliance or actuarial accuracy.
+
+All employers, carriers, people, and rules are synthetic. The project does not represent Businessolver's systems, clients, data, or internal architecture, and has no employer sponsorship or endorsement.
+
+The standard tiers are employee and family. Medical has two options, one of which enables an HSA election. Dental and vision can cover dependents independently. Basic life is employer-paid in the reference model. Disability and supplemental life use simplified flat plan rates. The employment classification change event moves a worker between defined organization assignments. Eligibility dates use a one-month wait for new hires during the observation window. Transfers and historic organization and employer changes can be modeled later in effective-dated dimensions.
+
+Employer shares are rounded down to the nearest cent and employee shares receive the balance. Rate changes can occur at January renewal or July midyear boundaries. If a rate revision is recorded after invoicing, the original carrier line and a next-period adjustment together explain the clean premium obligation. Account administration fees are distinct from employee and employer FSA/HSA contributions.

@@ -1,0 +1,1487 @@
+{
+  "datasets": {
+    "arrangements": {
+      "business_identifiers": [
+        "employer_id"
+      ],
+      "cadence": "initial snapshot",
+      "candidate_key": [
+        "employer_id"
+      ],
+      "fields": {
+        "arrangement": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "effective_on": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "employer_id": {
+          "nullable": false,
+          "references": "employers.employer_id",
+          "type": "INTEGER"
+        },
+        "monthly_account_plan_cents": {
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        "monthly_admin_cents": {
+          "nullable": false,
+          "type": "BIGINT"
+        }
+      },
+      "format": "csv",
+      "partition_field": null,
+      "source": "billing"
+    },
+    "billing_adjustments": {
+      "business_identifiers": [
+        "employer_id",
+        "employee_id",
+        "service_month"
+      ],
+      "cadence": "monthly",
+      "candidate_key": [
+        "employer_id",
+        "employee_id",
+        "service_month"
+      ],
+      "fields": {
+        "amount_cents": {
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        "employee_id": {
+          "nullable": false,
+          "references": "employees.employee_id",
+          "type": "BIGINT"
+        },
+        "employer_id": {
+          "nullable": false,
+          "references": "employers.employer_id",
+          "type": "INTEGER"
+        },
+        "posting_month": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "reason": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "service_month": {
+          "nullable": false,
+          "type": "DATE"
+        }
+      },
+      "format": "parquet",
+      "partition_field": "posting_month",
+      "source": "billing"
+    },
+    "billing_invoices": {
+      "business_identifiers": [
+        "employer_id",
+        "service_month"
+      ],
+      "cadence": "monthly",
+      "candidate_key": [
+        "employer_id",
+        "service_month"
+      ],
+      "fields": {
+        "amount_cents": {
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        "employer_id": {
+          "nullable": false,
+          "references": "employers.employer_id",
+          "type": "INTEGER"
+        },
+        "issued_at": {
+          "nullable": false,
+          "type": "TIMESTAMP"
+        },
+        "service_month": {
+          "nullable": false,
+          "type": "DATE"
+        }
+      },
+      "format": "csv",
+      "partition_field": "service_month",
+      "source": "billing"
+    },
+    "billing_lines": {
+      "business_identifiers": [
+        "employer_id",
+        "employee_id",
+        "service_month",
+        "fee_type"
+      ],
+      "cadence": "monthly",
+      "candidate_key": [
+        "employer_id",
+        "employee_id",
+        "service_month",
+        "fee_type"
+      ],
+      "fields": {
+        "amount_cents": {
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        "employee_id": {
+          "nullable": false,
+          "references": "employees.employee_id",
+          "type": "BIGINT"
+        },
+        "employer_id": {
+          "nullable": false,
+          "references": "employers.employer_id",
+          "type": "INTEGER"
+        },
+        "fee_type": {
+          "allowed": [
+            "administration",
+            "account_plan"
+          ],
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "service_month": {
+          "nullable": false,
+          "type": "DATE"
+        }
+      },
+      "format": "parquet",
+      "partition_field": "service_month",
+      "source": "billing"
+    },
+    "billing_locations": {
+      "business_identifiers": [
+        "employer_id",
+        "billing_location"
+      ],
+      "cadence": "initial snapshot",
+      "candidate_key": [
+        "employer_id",
+        "billing_location"
+      ],
+      "fields": {
+        "billing_location": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "employer_id": {
+          "nullable": false,
+          "references": "employers.employer_id",
+          "type": "INTEGER"
+        }
+      },
+      "format": "csv",
+      "partition_field": null,
+      "source": "billing"
+    },
+    "carrier_adjustments": {
+      "business_identifiers": [
+        "coverage_id",
+        "service_month"
+      ],
+      "cadence": "monthly",
+      "candidate_key": [
+        "coverage_id",
+        "service_month"
+      ],
+      "fields": {
+        "amount_cents": {
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        "carrier_id": {
+          "nullable": false,
+          "references": "carriers.carrier_id",
+          "type": "INTEGER"
+        },
+        "coverage_id": {
+          "nullable": false,
+          "references": "coverage.coverage_id",
+          "type": "BIGINT"
+        },
+        "employer_id": {
+          "nullable": false,
+          "references": "employers.employer_id",
+          "type": "INTEGER"
+        },
+        "posting_month": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "reason": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "service_month": {
+          "nullable": false,
+          "type": "DATE"
+        }
+      },
+      "format": "parquet",
+      "partition_field": "posting_month",
+      "source": "carrier"
+    },
+    "carrier_categories": {
+      "business_identifiers": [
+        "carrier_id",
+        "category"
+      ],
+      "cadence": "initial snapshot",
+      "candidate_key": [
+        "carrier_id",
+        "category"
+      ],
+      "fields": {
+        "carrier_id": {
+          "nullable": false,
+          "references": "carriers.carrier_id",
+          "type": "INTEGER"
+        },
+        "category": {
+          "allowed": [
+            "medical",
+            "dental",
+            "vision",
+            "basic_life",
+            "supplemental_life",
+            "short_term_disability",
+            "long_term_disability",
+            "fsa",
+            "hsa"
+          ],
+          "nullable": false,
+          "type": "VARCHAR"
+        }
+      },
+      "format": "csv",
+      "partition_field": null,
+      "source": "carrier"
+    },
+    "carrier_coverage": {
+      "business_identifiers": [
+        "coverage_id"
+      ],
+      "cadence": "monthly",
+      "candidate_key": [
+        "coverage_id",
+        "record_version"
+      ],
+      "fields": {
+        "carrier_id": {
+          "nullable": false,
+          "references": "carriers.carrier_id",
+          "type": "INTEGER"
+        },
+        "coverage_id": {
+          "nullable": false,
+          "references": "coverage.coverage_id",
+          "type": "BIGINT"
+        },
+        "effective_on": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "employee_id": {
+          "nullable": false,
+          "references": "employees.employee_id",
+          "type": "BIGINT"
+        },
+        "employer_id": {
+          "nullable": false,
+          "references": "employers.employer_id",
+          "type": "INTEGER"
+        },
+        "expires_on": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "plan_id": {
+          "nullable": false,
+          "references": "plans.plan_id",
+          "type": "INTEGER"
+        },
+        "record_version": {
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        "recorded_at": {
+          "nullable": false,
+          "type": "TIMESTAMP"
+        },
+        "tier": {
+          "allowed": [
+            "employee",
+            "family"
+          ],
+          "nullable": false,
+          "type": "VARCHAR"
+        }
+      },
+      "format": "parquet",
+      "partition_field": "effective_on",
+      "source": "carrier"
+    },
+    "carrier_invoices": {
+      "business_identifiers": [
+        "employer_id",
+        "carrier_id",
+        "service_month"
+      ],
+      "cadence": "monthly",
+      "candidate_key": [
+        "employer_id",
+        "carrier_id",
+        "service_month"
+      ],
+      "fields": {
+        "amount_cents": {
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        "carrier_id": {
+          "nullable": false,
+          "references": "carriers.carrier_id",
+          "type": "INTEGER"
+        },
+        "employer_id": {
+          "nullable": false,
+          "references": "employers.employer_id",
+          "type": "INTEGER"
+        },
+        "issued_at": {
+          "nullable": false,
+          "type": "TIMESTAMP"
+        },
+        "service_month": {
+          "nullable": false,
+          "type": "DATE"
+        }
+      },
+      "format": "csv",
+      "partition_field": "service_month",
+      "source": "carrier"
+    },
+    "carrier_lines": {
+      "business_identifiers": [
+        "coverage_id",
+        "service_month"
+      ],
+      "cadence": "monthly",
+      "candidate_key": [
+        "coverage_id",
+        "service_month"
+      ],
+      "fields": {
+        "amount_cents": {
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        "carrier_id": {
+          "nullable": false,
+          "references": "carriers.carrier_id",
+          "type": "INTEGER"
+        },
+        "coverage_id": {
+          "nullable": false,
+          "references": "coverage.coverage_id",
+          "type": "BIGINT"
+        },
+        "employee_id": {
+          "nullable": false,
+          "references": "employees.employee_id",
+          "type": "BIGINT"
+        },
+        "employer_id": {
+          "nullable": false,
+          "references": "employers.employer_id",
+          "type": "INTEGER"
+        },
+        "plan_id": {
+          "nullable": false,
+          "references": "plans.plan_id",
+          "type": "INTEGER"
+        },
+        "service_month": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "tier": {
+          "allowed": [
+            "employee",
+            "family"
+          ],
+          "nullable": false,
+          "type": "VARCHAR"
+        }
+      },
+      "format": "parquet",
+      "partition_field": "service_month",
+      "source": "carrier"
+    },
+    "carriers": {
+      "business_identifiers": [
+        "carrier_id"
+      ],
+      "cadence": "initial snapshot",
+      "candidate_key": [
+        "carrier_id"
+      ],
+      "fields": {
+        "billing_arrangement": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "carrier_id": {
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        "carrier_name": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "status": {
+          "nullable": false,
+          "type": "VARCHAR"
+        }
+      },
+      "format": "csv",
+      "partition_field": null,
+      "source": "carrier"
+    },
+    "case_events": {
+      "business_identifiers": [
+        "case_id"
+      ],
+      "cadence": "monthly",
+      "candidate_key": [
+        "case_id",
+        "record_version"
+      ],
+      "fields": {
+        "case_id": {
+          "nullable": false,
+          "references": "cases.case_id",
+          "type": "BIGINT"
+        },
+        "event_type": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "record_version": {
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        "recorded_at": {
+          "nullable": false,
+          "type": "TIMESTAMP"
+        },
+        "service_month": {
+          "nullable": false,
+          "type": "DATE"
+        }
+      },
+      "format": "jsonl",
+      "partition_field": "service_month",
+      "source": "operations"
+    },
+    "cases": {
+      "business_identifiers": [
+        "case_id"
+      ],
+      "cadence": "monthly",
+      "candidate_key": [
+        "case_id"
+      ],
+      "fields": {
+        "case_id": {
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        "category": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "created_at": {
+          "nullable": false,
+          "type": "TIMESTAMP"
+        },
+        "employee_id": {
+          "nullable": false,
+          "references": "employees.employee_id",
+          "type": "BIGINT"
+        },
+        "employer_id": {
+          "nullable": false,
+          "references": "employers.employer_id",
+          "type": "INTEGER"
+        },
+        "resolved_at": {
+          "nullable": true,
+          "type": "TIMESTAMP"
+        },
+        "service_month": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "status": {
+          "nullable": false,
+          "type": "VARCHAR"
+        }
+      },
+      "format": "jsonl",
+      "partition_field": "service_month",
+      "source": "operations"
+    },
+    "coverage": {
+      "business_identifiers": [
+        "coverage_id"
+      ],
+      "cadence": "monthly",
+      "candidate_key": [
+        "coverage_id",
+        "record_version"
+      ],
+      "fields": {
+        "coverage_id": {
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        "effective_on": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "election_id": {
+          "nullable": false,
+          "references": "elections.election_id",
+          "type": "BIGINT"
+        },
+        "employee_id": {
+          "nullable": false,
+          "references": "employees.employee_id",
+          "type": "BIGINT"
+        },
+        "employer_id": {
+          "nullable": false,
+          "references": "employers.employer_id",
+          "type": "INTEGER"
+        },
+        "event_at": {
+          "nullable": false,
+          "type": "TIMESTAMP"
+        },
+        "expires_on": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "plan_id": {
+          "nullable": false,
+          "references": "plans.plan_id",
+          "type": "INTEGER"
+        },
+        "record_version": {
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        "recorded_at": {
+          "nullable": false,
+          "type": "TIMESTAMP"
+        },
+        "tier": {
+          "allowed": [
+            "employee",
+            "family"
+          ],
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "updated_at": {
+          "nullable": false,
+          "type": "TIMESTAMP"
+        }
+      },
+      "format": "parquet",
+      "partition_field": "effective_on",
+      "source": "enrollment"
+    },
+    "dependent_coverage": {
+      "business_identifiers": [
+        "coverage_id",
+        "dependent_id"
+      ],
+      "cadence": "monthly",
+      "candidate_key": [
+        "coverage_id",
+        "dependent_id"
+      ],
+      "fields": {
+        "coverage_id": {
+          "nullable": false,
+          "references": "coverage.coverage_id",
+          "type": "BIGINT"
+        },
+        "dependent_id": {
+          "nullable": false,
+          "references": "dependents.dependent_id",
+          "type": "BIGINT"
+        },
+        "effective_on": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "expires_on": {
+          "nullable": false,
+          "type": "DATE"
+        }
+      },
+      "format": "parquet",
+      "partition_field": "effective_on",
+      "source": "enrollment"
+    },
+    "dependents": {
+      "business_identifiers": [
+        "dependent_id"
+      ],
+      "cadence": "initial snapshot",
+      "candidate_key": [
+        "dependent_id"
+      ],
+      "fields": {
+        "age_band": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "dependent_id": {
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        "effective_on": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "employee_id": {
+          "nullable": false,
+          "references": "employees.employee_id",
+          "type": "BIGINT"
+        },
+        "expires_on": {
+          "nullable": true,
+          "type": "DATE"
+        },
+        "relationship": {
+          "allowed": [
+            "spouse",
+            "child"
+          ],
+          "nullable": false,
+          "type": "VARCHAR"
+        }
+      },
+      "format": "parquet",
+      "partition_field": null,
+      "source": "enrollment"
+    },
+    "elections": {
+      "business_identifiers": [
+        "election_id"
+      ],
+      "cadence": "monthly",
+      "candidate_key": [
+        "election_id",
+        "record_version"
+      ],
+      "fields": {
+        "category": {
+          "allowed": [
+            "medical",
+            "dental",
+            "vision",
+            "basic_life",
+            "supplemental_life",
+            "short_term_disability",
+            "long_term_disability",
+            "fsa",
+            "hsa"
+          ],
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "decision": {
+          "allowed": [
+            "elected",
+            "waived"
+          ],
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "effective_on": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "election_id": {
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        "employee_id": {
+          "nullable": false,
+          "references": "employees.employee_id",
+          "type": "BIGINT"
+        },
+        "employer_id": {
+          "nullable": false,
+          "references": "employers.employer_id",
+          "type": "INTEGER"
+        },
+        "event_at": {
+          "nullable": false,
+          "type": "TIMESTAMP"
+        },
+        "event_type": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "plan_id": {
+          "nullable": false,
+          "references": "plans.plan_id",
+          "type": "INTEGER"
+        },
+        "record_version": {
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        "recorded_at": {
+          "nullable": false,
+          "type": "TIMESTAMP"
+        },
+        "tier": {
+          "allowed": [
+            "employee",
+            "family"
+          ],
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        "updated_at": {
+          "nullable": false,
+          "type": "TIMESTAMP"
+        }
+      },
+      "format": "parquet",
+      "partition_field": "effective_on",
+      "source": "enrollment"
+    },
+    "eligibility": {
+      "business_identifiers": [
+        "employee_id",
+        "effective_on"
+      ],
+      "cadence": "monthly",
+      "candidate_key": [
+        "employee_id",
+        "effective_on"
+      ],
+      "fields": {
+        "effective_on": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "eligibility_status": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "employee_id": {
+          "nullable": false,
+          "references": "employees.employee_id",
+          "type": "BIGINT"
+        },
+        "employer_id": {
+          "nullable": false,
+          "references": "employers.employer_id",
+          "type": "INTEGER"
+        },
+        "expires_on": {
+          "nullable": true,
+          "type": "DATE"
+        }
+      },
+      "format": "parquet",
+      "partition_field": "effective_on",
+      "source": "employer_hris"
+    },
+    "employees": {
+      "business_identifiers": [
+        "employee_id"
+      ],
+      "cadence": "initial snapshot",
+      "candidate_key": [
+        "employee_id"
+      ],
+      "fields": {
+        "age_band": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "annual_compensation_cents": {
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        "currently_eligible": {
+          "nullable": false,
+          "type": "BOOLEAN"
+        },
+        "eligibility_on": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "employee_id": {
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        "employer_employee_id": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "employer_id": {
+          "nullable": false,
+          "references": "employers.employer_id",
+          "type": "INTEGER"
+        },
+        "hired_on": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "organization_id": {
+          "nullable": false,
+          "references": "organization.organization_id",
+          "type": "INTEGER"
+        },
+        "status": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "terminated_on": {
+          "nullable": true,
+          "type": "DATE"
+        }
+      },
+      "format": "parquet",
+      "partition_field": null,
+      "source": "employer_hris"
+    },
+    "employer_history": {
+      "business_identifiers": [
+        "employer_id"
+      ],
+      "cadence": "monthly",
+      "candidate_key": [
+        "employer_id",
+        "record_version"
+      ],
+      "fields": {
+        "effective_on": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "employer_id": {
+          "nullable": false,
+          "references": "employers.employer_id",
+          "type": "INTEGER"
+        },
+        "expires_on": {
+          "nullable": true,
+          "type": "DATE"
+        },
+        "record_version": {
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        "recorded_at": {
+          "nullable": false,
+          "type": "TIMESTAMP"
+        },
+        "region": {
+          "nullable": false,
+          "type": "VARCHAR"
+        }
+      },
+      "format": "parquet",
+      "partition_field": "effective_on",
+      "source": "employer_hris"
+    },
+    "employers": {
+      "business_identifiers": [
+        "employer_id"
+      ],
+      "cadence": "initial snapshot",
+      "candidate_key": [
+        "employer_id"
+      ],
+      "fields": {
+        "administrative_fee_arrangement": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "billing_arrangement": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "billing_frequency": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "employer_id": {
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        "employer_name": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "industry": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "onboarded_on": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "plan_year_start_month": {
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        "region": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "size_band": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "status": {
+          "nullable": false,
+          "type": "VARCHAR"
+        }
+      },
+      "format": "csv",
+      "partition_field": null,
+      "source": "employer_hris"
+    },
+    "employment_events": {
+      "business_identifiers": [
+        "employment_event_id"
+      ],
+      "cadence": "monthly",
+      "candidate_key": [
+        "employment_event_id",
+        "record_version"
+      ],
+      "fields": {
+        "effective_on": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "employee_id": {
+          "nullable": false,
+          "references": "employees.employee_id",
+          "type": "BIGINT"
+        },
+        "employer_id": {
+          "nullable": false,
+          "references": "employers.employer_id",
+          "type": "INTEGER"
+        },
+        "employment_event_id": {
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        "event_at": {
+          "nullable": false,
+          "type": "TIMESTAMP"
+        },
+        "event_type": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "organization_id": {
+          "nullable": false,
+          "references": "organization.organization_id",
+          "type": "INTEGER"
+        },
+        "record_version": {
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        "recorded_at": {
+          "nullable": false,
+          "type": "TIMESTAMP"
+        },
+        "updated_at": {
+          "nullable": false,
+          "type": "TIMESTAMP"
+        }
+      },
+      "format": "csv",
+      "partition_field": "effective_on",
+      "source": "employer_hris"
+    },
+    "enrollment_events": {
+      "business_identifiers": [
+        "employee_id",
+        "effective_on"
+      ],
+      "cadence": "monthly",
+      "candidate_key": [
+        "employee_id",
+        "effective_on"
+      ],
+      "fields": {
+        "effective_on": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "employee_id": {
+          "nullable": false,
+          "references": "employees.employee_id",
+          "type": "BIGINT"
+        },
+        "event_type": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "recorded_at": {
+          "nullable": false,
+          "type": "TIMESTAMP"
+        }
+      },
+      "format": "jsonl",
+      "partition_field": "effective_on",
+      "source": "enrollment"
+    },
+    "obligations": {
+      "business_identifiers": [
+        "coverage_id",
+        "service_month"
+      ],
+      "cadence": "evaluation reference",
+      "candidate_key": [
+        "coverage_id",
+        "service_month"
+      ],
+      "fields": {
+        "carrier_id": {
+          "nullable": true,
+          "references": "carriers.carrier_id",
+          "type": "INTEGER"
+        },
+        "coverage_id": {
+          "nullable": false,
+          "references": "coverage.coverage_id",
+          "type": "BIGINT"
+        },
+        "employee_cents": {
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        "employee_id": {
+          "nullable": false,
+          "references": "employees.employee_id",
+          "type": "BIGINT"
+        },
+        "employer_cents": {
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        "employer_id": {
+          "nullable": false,
+          "references": "employers.employer_id",
+          "type": "INTEGER"
+        },
+        "funding": {
+          "allowed": [
+            "insured",
+            "account"
+          ],
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "original_cents": {
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        "plan_id": {
+          "nullable": false,
+          "references": "plans.plan_id",
+          "type": "INTEGER"
+        },
+        "service_month": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "tier": {
+          "allowed": [
+            "employee",
+            "family"
+          ],
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "total_cents": {
+          "nullable": false,
+          "type": "BIGINT"
+        }
+      },
+      "format": "parquet",
+      "partition_field": null,
+      "source": "reference"
+    },
+    "organization": {
+      "business_identifiers": [
+        "organization_id"
+      ],
+      "cadence": "initial snapshot",
+      "candidate_key": [
+        "organization_id"
+      ],
+      "fields": {
+        "billing_location": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "business_unit": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "classification": {
+          "allowed": [
+            "full_time",
+            "part_time"
+          ],
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "cost_center": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "department": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "employer_id": {
+          "nullable": false,
+          "references": "employers.employer_id",
+          "type": "INTEGER"
+        },
+        "employment_location": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "organization_id": {
+          "nullable": false,
+          "type": "BIGINT"
+        }
+      },
+      "format": "csv",
+      "partition_field": null,
+      "source": "employer_hris"
+    },
+    "pay_periods": {
+      "business_identifiers": [
+        "employer_id",
+        "service_month",
+        "installment"
+      ],
+      "cadence": "monthly",
+      "candidate_key": [
+        "employer_id",
+        "service_month",
+        "installment"
+      ],
+      "fields": {
+        "effective_on": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "employer_id": {
+          "nullable": false,
+          "references": "employers.employer_id",
+          "type": "INTEGER"
+        },
+        "expires_on": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "installment": {
+          "allowed": [
+            1,
+            2
+          ],
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        "service_month": {
+          "nullable": false,
+          "type": "DATE"
+        }
+      },
+      "format": "csv",
+      "partition_field": "service_month",
+      "source": "payroll"
+    },
+    "payroll_adjustments": {
+      "business_identifiers": [
+        "coverage_id",
+        "service_month"
+      ],
+      "cadence": "monthly",
+      "candidate_key": [
+        "coverage_id",
+        "service_month"
+      ],
+      "fields": {
+        "amount_cents": {
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        "coverage_id": {
+          "nullable": false,
+          "references": "coverage.coverage_id",
+          "type": "BIGINT"
+        },
+        "employee_id": {
+          "nullable": false,
+          "references": "employees.employee_id",
+          "type": "BIGINT"
+        },
+        "employer_id": {
+          "nullable": false,
+          "references": "employers.employer_id",
+          "type": "INTEGER"
+        },
+        "posting_month": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "reason": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "service_month": {
+          "nullable": false,
+          "type": "DATE"
+        }
+      },
+      "format": "parquet",
+      "partition_field": "posting_month",
+      "source": "payroll"
+    },
+    "payroll_items": {
+      "business_identifiers": [
+        "coverage_id",
+        "service_month",
+        "installment"
+      ],
+      "cadence": "monthly",
+      "candidate_key": [
+        "coverage_id",
+        "service_month",
+        "installment"
+      ],
+      "fields": {
+        "contribution_cents": {
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        "coverage_id": {
+          "nullable": false,
+          "references": "coverage.coverage_id",
+          "type": "BIGINT"
+        },
+        "deduction_cents": {
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        "employee_id": {
+          "nullable": false,
+          "references": "employees.employee_id",
+          "type": "BIGINT"
+        },
+        "employer_id": {
+          "nullable": false,
+          "references": "employers.employer_id",
+          "type": "INTEGER"
+        },
+        "funding": {
+          "allowed": [
+            "insured",
+            "account"
+          ],
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "installment": {
+          "allowed": [
+            1,
+            2
+          ],
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        "plan_id": {
+          "nullable": false,
+          "references": "plans.plan_id",
+          "type": "INTEGER"
+        },
+        "service_month": {
+          "nullable": false,
+          "type": "DATE"
+        }
+      },
+      "format": "parquet",
+      "partition_field": "service_month",
+      "source": "payroll"
+    },
+    "plans": {
+      "business_identifiers": [
+        "plan_id"
+      ],
+      "cadence": "initial snapshot",
+      "candidate_key": [
+        "plan_id"
+      ],
+      "fields": {
+        "carrier_id": {
+          "nullable": true,
+          "references": "carriers.carrier_id",
+          "type": "INTEGER"
+        },
+        "category": {
+          "allowed": [
+            "medical",
+            "dental",
+            "vision",
+            "basic_life",
+            "supplemental_life",
+            "short_term_disability",
+            "long_term_disability",
+            "fsa",
+            "hsa"
+          ],
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "category_id": {
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        "effective_on": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "eligibility_rule": {
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "employer_id": {
+          "nullable": false,
+          "references": "employers.employer_id",
+          "type": "INTEGER"
+        },
+        "expires_on": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "funding": {
+          "allowed": [
+            "insured",
+            "account"
+          ],
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "option_number": {
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        "plan_id": {
+          "nullable": false,
+          "type": "BIGINT"
+        }
+      },
+      "format": "csv",
+      "partition_field": null,
+      "source": "enrollment"
+    },
+    "rates": {
+      "business_identifiers": [
+        "plan_id",
+        "tier",
+        "effective_on"
+      ],
+      "cadence": "monthly",
+      "candidate_key": [
+        "plan_id",
+        "tier",
+        "effective_on",
+        "record_version"
+      ],
+      "fields": {
+        "effective_on": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "employer_percent": {
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        "expires_on": {
+          "nullable": false,
+          "type": "DATE"
+        },
+        "plan_id": {
+          "nullable": false,
+          "references": "plans.plan_id",
+          "type": "BIGINT"
+        },
+        "plan_year": {
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        "record_version": {
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        "recorded_at": {
+          "nullable": false,
+          "type": "TIMESTAMP"
+        },
+        "tier": {
+          "allowed": [
+            "employee",
+            "family"
+          ],
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        "total_cents": {
+          "nullable": false,
+          "type": "BIGINT"
+        }
+      },
+      "format": "parquet",
+      "partition_field": "effective_on",
+      "source": "enrollment"
+    }
+  },
+  "date_format": "YYYY-MM-DD",
+  "schema_version": 1,
+  "time_zone": "UTC"
+}
