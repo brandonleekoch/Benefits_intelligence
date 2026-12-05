@@ -1,0 +1,254 @@
+{
+  "development": {
+    "bytes": 176040,
+    "context": {
+      "datasets": {
+        "adjustments": {
+          "rows": 133,
+          "source": "mart_adjustment_posting"
+        },
+        "attempts": {
+          "rows": 110,
+          "source": "ingestion and warehouse attempt ledgers"
+        },
+        "billing": {
+          "rows": 300,
+          "source": "mart_billing_intelligence"
+        },
+        "carrier": {
+          "rows": 2100,
+          "source": "int_carrier_monthly"
+        },
+        "dbt": {
+          "rows": 150,
+          "source": "reconciliation.dbt_nodes"
+        },
+        "deliveries": {
+          "rows": 252,
+          "source": "mart_data_observability"
+        },
+        "dependencies": {
+          "rows": 215,
+          "source": "mart_unresolved_relationships"
+        },
+        "eligibility": {
+          "rows": 300,
+          "source": "mart_eligibility_intelligence"
+        },
+        "employment": {
+          "rows": 907,
+          "source": "warehouse.employment_events"
+        },
+        "enrollment": {
+          "rows": 300,
+          "source": "mart_enrollment_intelligence"
+        },
+        "evaluations": {
+          "rows": 7,
+          "source": "reconciliation.evaluations"
+        },
+        "exception_inventory": {
+          "rows": 0,
+          "source": "reconciliation.exceptions history at publication"
+        },
+        "exception_records": {
+          "rows": 0,
+          "source": "warehouse records referenced by published exception evidence"
+        },
+        "exceptions": {
+          "rows": 0,
+          "source": "reconciliation.exceptions and exception_evaluations"
+        },
+        "executive": {
+          "rows": 300,
+          "source": "mart_executive_intelligence"
+        },
+        "files": {
+          "rows": 25,
+          "source": "audit.source_files and audit.checkpoints"
+        },
+        "mix": {
+          "rows": 3600,
+          "source": "mart_enrollment_mix"
+        },
+        "models": {
+          "rows": 73,
+          "source": "dbt manifest"
+        },
+        "operations": {
+          "rows": 516,
+          "source": "mart_operational_intelligence"
+        },
+        "organizations": {
+          "rows": 74,
+          "source": "warehouse.organization"
+        },
+        "reconciliation": {
+          "rows": 5700,
+          "source": "reconciliation.published_results"
+        },
+        "runs": {
+          "rows": 3,
+          "source": "reconciliation.pipeline_runs"
+        },
+        "stages": {
+          "rows": 7,
+          "source": "reconciliation.pipeline_health"
+        },
+        "versions": {
+          "rows": 0,
+          "source": "warehouse.elections"
+        }
+      },
+      "dbt_invocation": "8fe9f5b6-4cbd-4379-85db-17df1fecf953",
+      "dbt_schema": "m4_verified",
+      "end_month": "2024-01-01",
+      "exports_at": "2026-12-05T04:23:27.101167+00:00",
+      "finished_at": "2026-12-05T04:19:56.669800+00:00",
+      "known_at": "2024-03-01T00:00:00+00:00",
+      "original_known_at": "2023-04-01T00:00:00+00:00",
+      "pipeline_id": "6559bc73-dbcd-4f0c-bf2f-6cda4285f5fe",
+      "profile": "development",
+      "rules": [
+        "CARRIER_PREMIUM",
+        "CARRIER_HEADER",
+        "ADMIN_HEADER",
+        "PAYROLL_EMPLOYEE",
+        "PAYROLL_EMPLOYER"
+      ],
+      "run_id": "face420d-d4ff-41f5-a857-aec954531634",
+      "source_scope": "Committed warehouse evidence within the selected profile",
+      "start_month": "2023-01-01",
+      "status": "succeeded",
+      "version": 1
+    },
+    "file": "development.json.gz",
+    "sha256": "98e76c37ed4652248a1f77d8f8b3c35084692fe591cd8ec549085143c0aacc29"
+  },
+  "small": {
+    "bytes": 25074,
+    "context": {
+      "datasets": {
+        "adjustments": {
+          "rows": 1,
+          "source": "mart_adjustment_posting"
+        },
+        "attempts": {
+          "rows": 109,
+          "source": "ingestion and warehouse attempt ledgers"
+        },
+        "billing": {
+          "rows": 30,
+          "source": "mart_billing_intelligence"
+        },
+        "carrier": {
+          "rows": 90,
+          "source": "int_carrier_monthly"
+        },
+        "dbt": {
+          "rows": 150,
+          "source": "reconciliation.dbt_nodes"
+        },
+        "deliveries": {
+          "rows": 132,
+          "source": "mart_data_observability"
+        },
+        "dependencies": {
+          "rows": 91,
+          "source": "mart_unresolved_relationships"
+        },
+        "eligibility": {
+          "rows": 30,
+          "source": "mart_eligibility_intelligence"
+        },
+        "employment": {
+          "rows": 81,
+          "source": "warehouse.employment_events"
+        },
+        "enrollment": {
+          "rows": 30,
+          "source": "mart_enrollment_intelligence"
+        },
+        "evaluations": {
+          "rows": 5,
+          "source": "reconciliation.evaluations"
+        },
+        "exception_inventory": {
+          "rows": 24,
+          "source": "reconciliation.exceptions history at publication"
+        },
+        "exception_records": {
+          "rows": 0,
+          "source": "warehouse records referenced by published exception evidence"
+        },
+        "exceptions": {
+          "rows": 0,
+          "source": "reconciliation.exceptions and exception_evaluations"
+        },
+        "executive": {
+          "rows": 30,
+          "source": "mart_executive_intelligence"
+        },
+        "files": {
+          "rows": 25,
+          "source": "audit.source_files and audit.checkpoints"
+        },
+        "mix": {
+          "rows": 348,
+          "source": "mart_enrollment_mix"
+        },
+        "models": {
+          "rows": 73,
+          "source": "dbt manifest"
+        },
+        "operations": {
+          "rows": 13,
+          "source": "mart_operational_intelligence"
+        },
+        "organizations": {
+          "rows": 14,
+          "source": "warehouse.organization"
+        },
+        "reconciliation": {
+          "rows": 324,
+          "source": "reconciliation.published_results"
+        },
+        "runs": {
+          "rows": 5,
+          "source": "reconciliation.pipeline_runs"
+        },
+        "stages": {
+          "rows": 7,
+          "source": "reconciliation.pipeline_health"
+        },
+        "versions": {
+          "rows": 0,
+          "source": "warehouse.elections"
+        }
+      },
+      "dbt_invocation": "7df660db-3977-437a-9b09-727dfd18bdeb",
+      "dbt_schema": "m4_verified",
+      "end_month": "2023-07-01",
+      "exports_at": "2026-12-05T04:23:29.000924+00:00",
+      "finished_at": "2026-12-05T04:21:07.792351+00:00",
+      "known_at": "2024-03-01T00:00:00+00:00",
+      "original_known_at": "2023-04-01T00:00:00+00:00",
+      "pipeline_id": "28959c97-8371-4601-9954-ef9cf1f4318e",
+      "profile": "small",
+      "rules": [
+        "CARRIER_PREMIUM",
+        "CARRIER_HEADER",
+        "ADMIN_HEADER",
+        "PAYROLL_EMPLOYEE",
+        "PAYROLL_EMPLOYER"
+      ],
+      "run_id": "8e1c33bf-e5ac-47a3-a7d9-deb88c009986",
+      "source_scope": "Committed warehouse evidence within the selected profile",
+      "start_month": "2023-01-01",
+      "status": "succeeded",
+      "version": 1
+    },
+    "file": "small.json.gz",
+    "sha256": "c4dc72a605743091add4602236bd0154fa81c365b4d37946983a710f258c49d5"
+  }
+}

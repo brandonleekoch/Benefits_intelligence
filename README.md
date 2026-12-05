@@ -136,3 +136,16 @@ Local PostgreSQL reconciliation evaluates carrier premiums, invoice controls and
 - [Validation report](reports/milestone_05.md) and [hands-on SQL exercises](docs/learning/milestone_05.md)
 
 All findings are synthetic. The [roadmap](docs/roadmap.md) reserves BI reporting for Milestone 6.
+
+## Milestone 6
+
+Benefits Intelligence now includes an eight-page local enterprise dashboard. Portfolio demo mode opens validated development and small reporting artifacts without PostgreSQL, Spark or cloud credentials. Full mode reads a run-pinned PostgreSQL publication using a restricted reader. Both preserve synthetic source scope, historical knowledge, exact cents and evidence classification.
+
+    uv --directory bi sync --locked --no-dev
+    PYTHONPATH=src bi/.venv/bin/python -m benefits_intelligence.bi.cli serve --mode demo
+
+- [Dashboard guide](docs/dashboard_guide.md) and [architecture](docs/bi_architecture.md)
+- [Screenshots](docs/screenshots/README.md) and [learning workbook](docs/learning/milestone_06.md)
+- [Measured validation](reports/milestone_06.md) and [prepared QuickSight integration](docs/quicksight_integration.md)
+
+The project is synthetic and AI-assisted. The prepared AWS and Snowflake integrations require separate owner authorization for live execution.
