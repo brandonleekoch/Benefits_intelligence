@@ -58,3 +58,30 @@ unit_tests:
           - {plan_id: 1, tier: employee, effective_on: '2023-03-01', expires_on: '2023-04-01', record_version: 2, total_cents: 60003, employer_percent: 80, recorded_at: '2023-03-11', _received_at: '2023-03-12'}
     expect:
       rows: [{plan_id: 1, tier: employee, record_version: 2, total_cents: 60003}]
+  - name: missing_parent_excludes_eligibility
+    model: int_eligibility_monthly
+    given:
+      - input: ref('stg_hris__eligibility')
+        rows: &resolution_eligibility
+          - {employee_id: 5, employer_id: 2, effective_on: '2023-02-01', expires_on: '2023-04-01', eligibility_status: eligible, _received_at: '2023-02-02'}
+      - input: ref('int_months')
+        rows: &resolution_months
+          - {service_month: '2023-03-01'}
+          - {service_month: '2023-04-01'}
+      - input: ref('dim_employee')
+        rows: []
+    expect:
+      rows: []
+  - name: available_parent_enables_one_eligible_employee_month
+    model: int_eligibility_monthly
+    given:
+      - input: ref('stg_hris__eligibility')
+        rows: *resolution_eligibility
+      - input: ref('int_months')
+        rows: *resolution_months
+      - input: ref('dim_employee')
+        rows:
+          - {employee_id: 5, employer_id: 2, employee_key: historical-v1, effective_on: '2023-02-01', expires_on: '2023-04-01', employment_status: active}
+    expect:
+      rows:
+        - {employee_id: 5, employer_id: 2, employee_key: historical-v1, service_month: '2023-03-01'}
