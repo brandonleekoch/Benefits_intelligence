@@ -1,0 +1,105 @@
+version: 2
+models:
+- name: dim_benefit_category
+  description: Dim benefit category for the source-aligned benefits star schema.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - benefit_category_key
+  columns:
+  - name: benefit_category_key
+    description: Component of the declared grain.
+- name: dim_billing_location
+  description: Dim billing location for the source-aligned benefits star schema.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - billing_location_key
+  columns:
+  - name: billing_location_key
+    description: Component of the declared grain.
+- name: dim_carrier
+  description: Dim carrier for the source-aligned benefits star schema.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - carrier_key
+  columns:
+  - name: carrier_key
+    description: Component of the declared grain.
+- name: dim_coverage_tier
+  description: Dim coverage tier for the source-aligned benefits star schema.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - coverage_tier_key
+  columns:
+  - name: coverage_tier_key
+    description: Component of the declared grain.
+- name: dim_date
+  description: Dim date for the source-aligned benefits star schema.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - date_key
+  columns:
+  - name: date_key
+    description: Component of the declared grain.
+- name: dim_employee
+  description: One employment event version per employee effective interval. Department is the organization
+    known at the cutoff.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - employee_key
+  columns:
+  - name: employee_key
+    description: Component of the declared grain.
+- name: dim_employer
+  description: One observed employer-region version per effective start and knowledge context. Current
+    fee arrangement is descriptive only.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - employer_key
+  columns:
+  - name: employer_key
+    description: Component of the declared grain.
+- name: dim_organization
+  description: Dim organization for the source-aligned benefits star schema.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - organization_key
+  columns:
+  - name: organization_key
+    description: Component of the declared grain.
+- name: dim_plan
+  description: Dim plan for the source-aligned benefits star schema.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - plan_key
+  columns:
+  - name: plan_key
+    description: Component of the declared grain.
+- name: dim_plan_rate
+  description: One valid plan, tier and effective-start schedule version visible at the configured knowledge
+    cutoff.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - plan_rate_key
+  columns:
+  - name: plan_rate_key
+    description: Component of the declared grain.

@@ -1,0 +1,47 @@
+version: 2
+models:
+- name: int_administration_monthly
+  description: Int administration monthly for the source-aligned benefits star schema.
+  columns: []
+- name: int_carrier_monthly
+  description: Int carrier monthly for the source-aligned benefits star schema.
+  columns: []
+- name: int_case_monthly
+  description: Int case monthly for the source-aligned benefits star schema.
+  columns: []
+- name: int_coverage_intervals
+  description: Int coverage intervals for the source-aligned benefits star schema.
+  columns: []
+- name: int_dependent_coverage
+  description: Int dependent coverage for the source-aligned benefits star schema.
+  columns: []
+- name: int_eligibility_monthly
+  description: Int eligibility monthly for the source-aligned benefits star schema.
+  columns: []
+- name: int_employer_months
+  description: Int employer months for the source-aligned benefits star schema.
+  columns: []
+- name: int_employment_intervals
+  description: Int employment intervals for the source-aligned benefits star schema.
+  columns: []
+- name: int_latest_elections
+  description: Int latest elections for the source-aligned benefits star schema.
+  columns: []
+- name: int_months
+  description: Int months for the source-aligned benefits star schema.
+  columns: []
+- name: int_payroll_monthly
+  description: Int payroll monthly for the source-aligned benefits star schema.
+  columns: []
+- name: int_rate_versions
+  description: Int rate versions for the source-aligned benefits star schema.
+  columns: []
+- name: int_reporting_evidence
+  description: Int reporting evidence for the source-aligned benefits star schema.
+  columns: []
+- name: int_source_completeness
+  description: Int source completeness for the source-aligned benefits star schema.
+  columns: []
+- name: int_unresolved_dependencies
+  description: Int unresolved dependencies for the source-aligned benefits star schema.
+  columns: []

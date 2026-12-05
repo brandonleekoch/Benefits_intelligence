@@ -1,0 +1,6 @@
+{{ config(materialized='table') }}
+
+select {{ key(['plan_id','tier',date_key('effective_on'),'record_version']) }} as plan_rate_key,
+       plan_id,tier,effective_on,expires_on,record_version,total_cents,employer_percent,
+       _received_at,_record_id,_checkpoint,_file_id
+from {{ ref('int_rate_versions') }}

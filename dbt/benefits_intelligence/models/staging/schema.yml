@@ -1,0 +1,205 @@
+version: 2
+models:
+- name: stg_billing__arrangements
+  description: Source-grain projection of billing.arrangements; normalizes timestamps to UTC.
+  columns:
+  - name: employer_id
+    description: Component of the source candidate key.
+- name: stg_billing__billing_adjustments
+  description: Source-grain projection of billing.billing_adjustments; normalizes timestamps to UTC.
+  columns:
+  - name: employer_id
+    description: Component of the source candidate key.
+  - name: employee_id
+    description: Component of the source candidate key.
+  - name: service_month
+    description: Component of the source candidate key.
+- name: stg_billing__billing_invoices
+  description: Source-grain projection of billing.billing_invoices; normalizes timestamps to UTC.
+  columns:
+  - name: employer_id
+    description: Component of the source candidate key.
+  - name: service_month
+    description: Component of the source candidate key.
+- name: stg_billing__billing_lines
+  description: Source-grain projection of billing.billing_lines; normalizes timestamps to UTC.
+  columns:
+  - name: employer_id
+    description: Component of the source candidate key.
+  - name: employee_id
+    description: Component of the source candidate key.
+  - name: service_month
+    description: Component of the source candidate key.
+  - name: fee_type
+    description: Component of the source candidate key.
+- name: stg_billing__billing_locations
+  description: Source-grain projection of billing.billing_locations; normalizes timestamps to UTC.
+  columns:
+  - name: employer_id
+    description: Component of the source candidate key.
+  - name: billing_location
+    description: Component of the source candidate key.
+- name: stg_carrier__carrier_adjustments
+  description: Source-grain projection of carrier.carrier_adjustments; normalizes timestamps to UTC.
+  columns:
+  - name: coverage_id
+    description: Component of the source candidate key.
+  - name: service_month
+    description: Component of the source candidate key.
+- name: stg_carrier__carrier_categories
+  description: Source-grain projection of carrier.carrier_categories; normalizes timestamps to UTC.
+  columns:
+  - name: carrier_id
+    description: Component of the source candidate key.
+  - name: category
+    description: Component of the source candidate key.
+- name: stg_carrier__carrier_coverage
+  description: Source-grain projection of carrier.carrier_coverage; normalizes timestamps to UTC.
+  columns:
+  - name: coverage_id
+    description: Component of the source candidate key.
+  - name: record_version
+    description: Component of the source candidate key.
+- name: stg_carrier__carrier_invoices
+  description: Source-grain projection of carrier.carrier_invoices; normalizes timestamps to UTC.
+  columns:
+  - name: employer_id
+    description: Component of the source candidate key.
+  - name: carrier_id
+    description: Component of the source candidate key.
+  - name: service_month
+    description: Component of the source candidate key.
+- name: stg_carrier__carrier_lines
+  description: Source-grain projection of carrier.carrier_lines; normalizes timestamps to UTC.
+  columns:
+  - name: coverage_id
+    description: Component of the source candidate key.
+  - name: service_month
+    description: Component of the source candidate key.
+- name: stg_carrier__carriers
+  description: Source-grain projection of carrier.carriers; normalizes timestamps to UTC.
+  columns:
+  - name: carrier_id
+    description: Component of the source candidate key.
+- name: stg_operations__case_events
+  description: Source-grain projection of operations.case_events; normalizes timestamps to UTC.
+  columns:
+  - name: case_id
+    description: Component of the source candidate key.
+  - name: record_version
+    description: Component of the source candidate key.
+- name: stg_operations__cases
+  description: Source-grain projection of operations.cases; normalizes timestamps to UTC.
+  columns:
+  - name: case_id
+    description: Component of the source candidate key.
+- name: stg_enrollment__coverage
+  description: Source-grain projection of enrollment.coverage; normalizes timestamps to UTC.
+  columns:
+  - name: coverage_id
+    description: Component of the source candidate key.
+  - name: record_version
+    description: Component of the source candidate key.
+- name: stg_enrollment__dependent_coverage
+  description: Source-grain projection of enrollment.dependent_coverage; normalizes timestamps to UTC.
+  columns:
+  - name: coverage_id
+    description: Component of the source candidate key.
+  - name: dependent_id
+    description: Component of the source candidate key.
+- name: stg_enrollment__dependents
+  description: Source-grain projection of enrollment.dependents; normalizes timestamps to UTC.
+  columns:
+  - name: dependent_id
+    description: Component of the source candidate key.
+- name: stg_enrollment__elections
+  description: Source-grain projection of enrollment.elections; normalizes timestamps to UTC.
+  columns:
+  - name: election_id
+    description: Component of the source candidate key.
+  - name: record_version
+    description: Component of the source candidate key.
+- name: stg_hris__eligibility
+  description: Source-grain projection of hris.eligibility; normalizes timestamps to UTC.
+  columns:
+  - name: employee_id
+    description: Component of the source candidate key.
+  - name: effective_on
+    description: Component of the source candidate key.
+- name: stg_hris__employees
+  description: Source-grain projection of hris.employees; normalizes timestamps to UTC.
+  columns:
+  - name: employee_id
+    description: Component of the source candidate key.
+- name: stg_hris__employer_history
+  description: Source-grain projection of hris.employer_history; normalizes timestamps to UTC.
+  columns:
+  - name: employer_id
+    description: Component of the source candidate key.
+  - name: record_version
+    description: Component of the source candidate key.
+- name: stg_hris__employers
+  description: Source-grain projection of hris.employers; normalizes timestamps to UTC.
+  columns:
+  - name: employer_id
+    description: Component of the source candidate key.
+- name: stg_hris__employment_events
+  description: Source-grain projection of hris.employment_events; normalizes timestamps to UTC.
+  columns:
+  - name: employment_event_id
+    description: Component of the source candidate key.
+  - name: record_version
+    description: Component of the source candidate key.
+- name: stg_enrollment__enrollment_events
+  description: Source-grain projection of enrollment.enrollment_events; normalizes timestamps to UTC.
+  columns:
+  - name: employee_id
+    description: Component of the source candidate key.
+  - name: effective_on
+    description: Component of the source candidate key.
+- name: stg_hris__organization
+  description: Source-grain projection of hris.organization; normalizes timestamps to UTC.
+  columns:
+  - name: organization_id
+    description: Component of the source candidate key.
+- name: stg_payroll__pay_periods
+  description: Source-grain projection of payroll.pay_periods; normalizes timestamps to UTC.
+  columns:
+  - name: employer_id
+    description: Component of the source candidate key.
+  - name: service_month
+    description: Component of the source candidate key.
+  - name: installment
+    description: Component of the source candidate key.
+- name: stg_payroll__payroll_adjustments
+  description: Source-grain projection of payroll.payroll_adjustments; normalizes timestamps to UTC.
+  columns:
+  - name: coverage_id
+    description: Component of the source candidate key.
+  - name: service_month
+    description: Component of the source candidate key.
+- name: stg_payroll__payroll_items
+  description: Source-grain projection of payroll.payroll_items; normalizes timestamps to UTC.
+  columns:
+  - name: coverage_id
+    description: Component of the source candidate key.
+  - name: service_month
+    description: Component of the source candidate key.
+  - name: installment
+    description: Component of the source candidate key.
+- name: stg_enrollment__plans
+  description: Source-grain projection of enrollment.plans; normalizes timestamps to UTC.
+  columns:
+  - name: plan_id
+    description: Component of the source candidate key.
+- name: stg_enrollment__rates
+  description: Source-grain projection of enrollment.rates; normalizes timestamps to UTC.
+  columns:
+  - name: plan_id
+    description: Component of the source candidate key.
+  - name: tier
+    description: Component of the source candidate key.
+  - name: effective_on
+    description: Component of the source candidate key.
+  - name: record_version
+    description: Component of the source candidate key.

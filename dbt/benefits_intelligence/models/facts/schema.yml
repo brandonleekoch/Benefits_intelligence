@@ -1,0 +1,121 @@
+version: 2
+models:
+- name: fact_administration_billing_line
+  description: Fact administration billing line for the source-aligned benefits star schema.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - administration_billing_line_key
+  columns:
+  - name: administration_billing_line_key
+    description: Component of the declared grain.
+- name: fact_carrier_invoice_line
+  description: Fact carrier invoice line for the source-aligned benefits star schema.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - carrier_invoice_line_key
+  columns:
+  - name: carrier_invoice_line_key
+    description: Component of the declared grain.
+- name: fact_case_event
+  description: Fact case event for the source-aligned benefits star schema.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - case_event_key
+  columns:
+  - name: case_event_key
+    description: Component of the declared grain.
+- name: fact_coverage_monthly
+  description: One coverage identity at service-month opening and the declared knowledge cutoff.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - coverage_month_key
+  columns:
+  - name: coverage_month_key
+    description: Component of the declared grain.
+  - name: employee_key
+    description: Employee Type 2 version effective at month opening.
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('dim_employee')
+          field: employee_key
+- name: fact_data_quality
+  description: One expected or received file identity including absent and unprocessed deliveries.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - file_id
+  columns:
+  - name: file_id
+    description: Component of the declared grain.
+- name: fact_enrollment_event
+  description: One accepted election ID and record version. Source versions remain available even before
+    business reporting filters.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - enrollment_event_key
+  columns:
+  - name: enrollment_event_key
+    description: Component of the declared grain.
+- name: fact_financial_adjustment
+  description: One original source adjustment transaction with independent service and posting months.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - adjustment_source
+        - _record_id
+  columns:
+  - name: adjustment_source
+    description: Component of the declared grain.
+  - name: _record_id
+    description: Component of the declared grain.
+- name: fact_operational_case
+  description: Fact operational case for the source-aligned benefits star schema.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - operational_case_key
+  columns:
+  - name: operational_case_key
+    description: Component of the declared grain.
+- name: fact_payroll_item
+  description: Fact payroll item for the source-aligned benefits star schema.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - payroll_item_key
+  columns:
+  - name: payroll_item_key
+    description: Component of the declared grain.
+- name: fact_premium_obligation
+  description: One insured coverage month with a visible rated premium or an explicit missing-rate state.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - coverage_month_key
+  columns:
+  - name: coverage_month_key
+    description: Component of the declared grain.
+  - name: total_cents
+    description: Effective premium from the visible schedule. Null if no rate can be matched.
+  - name: employer_cents
+    description: Exact floor of total cents times the employer allocation percentage.
+  - name: employee_cents
+    description: Premium less employer allocation in integer cents.
+  - name: plan_rate_key
+    description: Surrogate key of the rate version selected by effective date.

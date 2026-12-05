@@ -1,0 +1,36 @@
+version: 2
+unit_tests:
+  - name: residual_depends_on_complete_inputs
+    model: mart_billing_intelligence
+    given:
+      - input: ref('int_employer_months')
+        rows:
+          - {employer_id: 1, service_month: '2023-03-01'}
+          - {employer_id: 1, service_month: '2023-04-01'}
+          - {employer_id: 1, service_month: '2023-05-01'}
+      - input: ref('fact_premium_obligation')
+        rows:
+          - {employer_id: 1, service_month: '2023-03-01', total_cents: 60003, employer_cents: 48002, employee_cents: 12001, pricing_status: observed_rate}
+          - {employer_id: 1, service_month: '2023-04-01', total_cents: 60003, employer_cents: 48002, employee_cents: 12001, pricing_status: observed_rate}
+          - {employer_id: 1, service_month: '2023-05-01', total_cents: 60003, employer_cents: 48002, employee_cents: 12001, pricing_status: observed_rate}
+      - input: ref('int_carrier_monthly')
+        rows:
+          - {employer_id: 1, carrier_id: 1, service_month: '2023-03-01', invoiced_cents: 30000}
+          - {employer_id: 1, carrier_id: 2, service_month: '2023-03-01', invoiced_cents: 25000}
+          - {employer_id: 1, carrier_id: 1, service_month: '2023-04-01', invoiced_cents: 55000}
+      - input: ref('fact_financial_adjustment')
+        rows: []
+      - input: ref('int_administration_monthly')
+        rows: []
+      - input: ref('int_payroll_monthly')
+        rows: []
+      - input: ref('int_reporting_evidence')
+        rows:
+          - {service_month: '2023-03-01', carrier_evidence: available, premium_evidence: available, payroll_evidence: unavailable, administration_evidence: available}
+          - {service_month: '2023-04-01', carrier_evidence: partial, premium_evidence: available, payroll_evidence: unavailable, administration_evidence: available}
+          - {service_month: '2023-05-01', carrier_evidence: unavailable, premium_evidence: available, payroll_evidence: unavailable, administration_evidence: available}
+    expect:
+      rows:
+        - {service_month: '2023-03-01', invoiced_premium_cents: 55000, preliminary_premium_residual_cents: -5003, supported_premium_residual_cents: -5003, premium_comparison_status: complete_available_evidence, insurance_deduction_cents: null}
+        - {service_month: '2023-04-01', invoiced_premium_cents: 55000, preliminary_premium_residual_cents: -5003, supported_premium_residual_cents: null, premium_comparison_status: partial_available_evidence, insurance_deduction_cents: null}
+        - {service_month: '2023-05-01', invoiced_premium_cents: null, preliminary_premium_residual_cents: null, supported_premium_residual_cents: null, premium_comparison_status: unavailable, insurance_deduction_cents: null}

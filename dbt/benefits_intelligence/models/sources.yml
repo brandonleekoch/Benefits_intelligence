@@ -1,0 +1,907 @@
+version: 2
+sources:
+- name: billing
+  schema: '{{ var(''warehouse_schema'', ''warehouse'') }}'
+  description: Committed billing observations with synthetic business dates and physical load timestamps.
+  config:
+    loaded_at_field: _loaded_at
+  tables:
+  - name: arrangements
+    description: Source-owned arrangements at employer_id grain. Currency is integer USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - employer_id
+    columns:
+    - name: arrangement
+      description: Arrangement. Warehouse contract type VARCHAR.
+    - name: effective_on
+      description: Effective on. Warehouse contract type DATE.
+    - name: employer_id
+      description: Employer id. Warehouse contract type INTEGER.
+    - name: monthly_account_plan_cents
+      description: Signed integer USD cents.
+    - name: monthly_admin_cents
+      description: Signed integer USD cents.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: billing_adjustments
+    description: Source-owned billing_adjustments at employer_id, employee_id, service_month grain. Currency
+      is integer USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - employer_id
+          - employee_id
+          - service_month
+    columns:
+    - name: amount_cents
+      description: Signed integer USD cents.
+    - name: employee_id
+      description: Employee id. Warehouse contract type BIGINT.
+    - name: employer_id
+      description: Employer id. Warehouse contract type INTEGER.
+    - name: posting_month
+      description: Posting month. Warehouse contract type DATE.
+    - name: reason
+      description: Reason. Warehouse contract type VARCHAR.
+    - name: service_month
+      description: Service month. Warehouse contract type DATE.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: billing_invoices
+    description: Source-owned billing_invoices at employer_id, service_month grain. Currency is integer
+      USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - employer_id
+          - service_month
+    columns:
+    - name: amount_cents
+      description: Signed integer USD cents.
+    - name: employer_id
+      description: Employer id. Warehouse contract type INTEGER.
+    - name: issued_at
+      description: Issued at. Warehouse contract type TIMESTAMP.
+    - name: service_month
+      description: Service month. Warehouse contract type DATE.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: billing_lines
+    description: Source-owned billing_lines at employer_id, employee_id, service_month, fee_type grain.
+      Currency is integer USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - employer_id
+          - employee_id
+          - service_month
+          - fee_type
+    columns:
+    - name: amount_cents
+      description: Signed integer USD cents.
+    - name: employee_id
+      description: Employee id. Warehouse contract type BIGINT.
+    - name: employer_id
+      description: Employer id. Warehouse contract type INTEGER.
+    - name: fee_type
+      description: Fee type. Warehouse contract type VARCHAR.
+    - name: service_month
+      description: Service month. Warehouse contract type DATE.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: billing_locations
+    description: Source-owned billing_locations at employer_id, billing_location grain. Currency is integer
+      USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - employer_id
+          - billing_location
+    columns:
+    - name: billing_location
+      description: Billing location. Warehouse contract type VARCHAR.
+    - name: employer_id
+      description: Employer id. Warehouse contract type INTEGER.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+- name: carrier
+  schema: '{{ var(''warehouse_schema'', ''warehouse'') }}'
+  description: Committed carrier observations with synthetic business dates and physical load timestamps.
+  config:
+    loaded_at_field: _loaded_at
+  tables:
+  - name: carrier_adjustments
+    description: Source-owned carrier_adjustments at coverage_id, service_month grain. Currency is integer
+      USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - coverage_id
+          - service_month
+    columns:
+    - name: amount_cents
+      description: Signed integer USD cents.
+    - name: carrier_id
+      description: Carrier id. Warehouse contract type INTEGER.
+    - name: coverage_id
+      description: Coverage id. Warehouse contract type BIGINT.
+    - name: employer_id
+      description: Employer id. Warehouse contract type INTEGER.
+    - name: posting_month
+      description: Posting month. Warehouse contract type DATE.
+    - name: reason
+      description: Reason. Warehouse contract type VARCHAR.
+    - name: service_month
+      description: Service month. Warehouse contract type DATE.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: carrier_categories
+    description: Source-owned carrier_categories at carrier_id, category grain. Currency is integer USD
+      cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - carrier_id
+          - category
+    columns:
+    - name: carrier_id
+      description: Carrier id. Warehouse contract type INTEGER.
+    - name: category
+      description: Category. Warehouse contract type VARCHAR.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: carrier_coverage
+    description: Source-owned carrier_coverage at coverage_id, record_version grain. Currency is integer
+      USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - coverage_id
+          - record_version
+    columns:
+    - name: carrier_id
+      description: Carrier id. Warehouse contract type INTEGER.
+    - name: coverage_id
+      description: Coverage id. Warehouse contract type BIGINT.
+    - name: effective_on
+      description: Effective on. Warehouse contract type DATE.
+    - name: employee_id
+      description: Employee id. Warehouse contract type BIGINT.
+    - name: employer_id
+      description: Employer id. Warehouse contract type INTEGER.
+    - name: expires_on
+      description: Expires on. Warehouse contract type DATE.
+    - name: plan_id
+      description: Plan id. Warehouse contract type INTEGER.
+    - name: record_version
+      description: Record version. Warehouse contract type INTEGER.
+    - name: recorded_at
+      description: Recorded at. Warehouse contract type TIMESTAMP.
+    - name: tier
+      description: Tier. Warehouse contract type VARCHAR.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: carrier_invoices
+    description: Source-owned carrier_invoices at employer_id, carrier_id, service_month grain. Currency
+      is integer USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - employer_id
+          - carrier_id
+          - service_month
+    columns:
+    - name: amount_cents
+      description: Signed integer USD cents.
+    - name: carrier_id
+      description: Carrier id. Warehouse contract type INTEGER.
+    - name: employer_id
+      description: Employer id. Warehouse contract type INTEGER.
+    - name: issued_at
+      description: Issued at. Warehouse contract type TIMESTAMP.
+    - name: service_month
+      description: Service month. Warehouse contract type DATE.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: carrier_lines
+    description: Source-owned carrier_lines at coverage_id, service_month grain. Currency is integer USD
+      cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - coverage_id
+          - service_month
+    columns:
+    - name: amount_cents
+      description: Signed integer USD cents.
+    - name: carrier_id
+      description: Carrier id. Warehouse contract type INTEGER.
+    - name: coverage_id
+      description: Coverage id. Warehouse contract type BIGINT.
+    - name: employee_id
+      description: Employee id. Warehouse contract type BIGINT.
+    - name: employer_id
+      description: Employer id. Warehouse contract type INTEGER.
+    - name: plan_id
+      description: Plan id. Warehouse contract type INTEGER.
+    - name: service_month
+      description: Service month. Warehouse contract type DATE.
+    - name: tier
+      description: Tier. Warehouse contract type VARCHAR.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: carriers
+    description: Source-owned carriers at carrier_id grain. Currency is integer USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - carrier_id
+    columns:
+    - name: billing_arrangement
+      description: Billing arrangement. Warehouse contract type VARCHAR.
+    - name: carrier_id
+      description: Carrier id. Warehouse contract type INTEGER.
+    - name: carrier_name
+      description: Carrier name. Warehouse contract type VARCHAR.
+    - name: status
+      description: Status. Warehouse contract type VARCHAR.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+- name: operations
+  schema: '{{ var(''warehouse_schema'', ''warehouse'') }}'
+  description: Committed operations observations with synthetic business dates and physical load timestamps.
+  config:
+    loaded_at_field: _loaded_at
+  tables:
+  - name: case_events
+    description: Source-owned case_events at case_id, record_version grain. Currency is integer USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - case_id
+          - record_version
+    columns:
+    - name: case_id
+      description: Case id. Warehouse contract type BIGINT.
+    - name: event_type
+      description: Event type. Warehouse contract type VARCHAR.
+    - name: record_version
+      description: Record version. Warehouse contract type INTEGER.
+    - name: recorded_at
+      description: Recorded at. Warehouse contract type TIMESTAMP.
+    - name: service_month
+      description: Service month. Warehouse contract type DATE.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: cases
+    description: Source-owned cases at case_id grain. Currency is integer USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - case_id
+    columns:
+    - name: case_id
+      description: Case id. Warehouse contract type BIGINT.
+    - name: category
+      description: Category. Warehouse contract type VARCHAR.
+    - name: created_at
+      description: Created at. Warehouse contract type TIMESTAMP.
+    - name: employee_id
+      description: Employee id. Warehouse contract type BIGINT.
+    - name: employer_id
+      description: Employer id. Warehouse contract type INTEGER.
+    - name: resolved_at
+      description: Resolved at. Warehouse contract type TIMESTAMP.
+    - name: service_month
+      description: Service month. Warehouse contract type DATE.
+    - name: status
+      description: Status. Warehouse contract type VARCHAR.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+- name: enrollment
+  schema: '{{ var(''warehouse_schema'', ''warehouse'') }}'
+  description: Committed enrollment observations with synthetic business dates and physical load timestamps.
+  config:
+    loaded_at_field: _loaded_at
+  tables:
+  - name: coverage
+    description: Source-owned coverage at coverage_id, record_version grain. Currency is integer USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - coverage_id
+          - record_version
+    columns:
+    - name: coverage_id
+      description: Coverage id. Warehouse contract type BIGINT.
+    - name: effective_on
+      description: Effective on. Warehouse contract type DATE.
+    - name: election_id
+      description: Election id. Warehouse contract type BIGINT.
+    - name: employee_id
+      description: Employee id. Warehouse contract type BIGINT.
+    - name: employer_id
+      description: Employer id. Warehouse contract type INTEGER.
+    - name: event_at
+      description: Event at. Warehouse contract type TIMESTAMP.
+    - name: expires_on
+      description: Expires on. Warehouse contract type DATE.
+    - name: plan_id
+      description: Plan id. Warehouse contract type INTEGER.
+    - name: record_version
+      description: Record version. Warehouse contract type INTEGER.
+    - name: recorded_at
+      description: Recorded at. Warehouse contract type TIMESTAMP.
+    - name: tier
+      description: Tier. Warehouse contract type VARCHAR.
+    - name: updated_at
+      description: Updated at. Warehouse contract type TIMESTAMP.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: dependent_coverage
+    description: Source-owned dependent_coverage at coverage_id, dependent_id grain. Currency is integer
+      USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - coverage_id
+          - dependent_id
+    columns:
+    - name: coverage_id
+      description: Coverage id. Warehouse contract type BIGINT.
+    - name: dependent_id
+      description: Dependent id. Warehouse contract type BIGINT.
+    - name: effective_on
+      description: Effective on. Warehouse contract type DATE.
+    - name: expires_on
+      description: Expires on. Warehouse contract type DATE.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: dependents
+    description: Source-owned dependents at dependent_id grain. Currency is integer USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - dependent_id
+    columns:
+    - name: age_band
+      description: Age band. Warehouse contract type VARCHAR.
+    - name: dependent_id
+      description: Dependent id. Warehouse contract type BIGINT.
+    - name: effective_on
+      description: Effective on. Warehouse contract type DATE.
+    - name: employee_id
+      description: Employee id. Warehouse contract type BIGINT.
+    - name: expires_on
+      description: Expires on. Warehouse contract type DATE.
+    - name: relationship
+      description: Relationship. Warehouse contract type VARCHAR.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: elections
+    description: Source-owned elections at election_id, record_version grain. Currency is integer USD
+      cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - election_id
+          - record_version
+    columns:
+    - name: category
+      description: Category. Warehouse contract type VARCHAR.
+    - name: decision
+      description: Decision. Warehouse contract type VARCHAR.
+    - name: effective_on
+      description: Effective on. Warehouse contract type DATE.
+    - name: election_id
+      description: Election id. Warehouse contract type BIGINT.
+    - name: employee_id
+      description: Employee id. Warehouse contract type BIGINT.
+    - name: employer_id
+      description: Employer id. Warehouse contract type INTEGER.
+    - name: event_at
+      description: Event at. Warehouse contract type TIMESTAMP.
+    - name: event_type
+      description: Event type. Warehouse contract type VARCHAR.
+    - name: plan_id
+      description: Plan id. Warehouse contract type INTEGER.
+    - name: record_version
+      description: Record version. Warehouse contract type INTEGER.
+    - name: recorded_at
+      description: Recorded at. Warehouse contract type TIMESTAMP.
+    - name: tier
+      description: Tier. Warehouse contract type VARCHAR.
+    - name: updated_at
+      description: Updated at. Warehouse contract type TIMESTAMP.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: enrollment_events
+    description: Source-owned enrollment_events at employee_id, effective_on grain. Currency is integer
+      USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - employee_id
+          - effective_on
+    columns:
+    - name: effective_on
+      description: Effective on. Warehouse contract type DATE.
+    - name: employee_id
+      description: Employee id. Warehouse contract type BIGINT.
+    - name: event_type
+      description: Event type. Warehouse contract type VARCHAR.
+    - name: recorded_at
+      description: Recorded at. Warehouse contract type TIMESTAMP.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: plans
+    description: Source-owned plans at plan_id grain. Currency is integer USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - plan_id
+    columns:
+    - name: carrier_id
+      description: Carrier id. Warehouse contract type INTEGER.
+    - name: category
+      description: Category. Warehouse contract type VARCHAR.
+    - name: category_id
+      description: Category id. Warehouse contract type INTEGER.
+    - name: effective_on
+      description: Effective on. Warehouse contract type DATE.
+    - name: eligibility_rule
+      description: Eligibility rule. Warehouse contract type VARCHAR.
+    - name: employer_id
+      description: Employer id. Warehouse contract type INTEGER.
+    - name: expires_on
+      description: Expires on. Warehouse contract type DATE.
+    - name: funding
+      description: Funding. Warehouse contract type VARCHAR.
+    - name: option_number
+      description: Option number. Warehouse contract type INTEGER.
+    - name: plan_id
+      description: Plan id. Warehouse contract type BIGINT.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: rates
+    description: Source-owned rates at plan_id, tier, effective_on, record_version grain. Currency is
+      integer USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - plan_id
+          - tier
+          - effective_on
+          - record_version
+    columns:
+    - name: effective_on
+      description: Effective on. Warehouse contract type DATE.
+    - name: employer_percent
+      description: Employer percent. Warehouse contract type INTEGER.
+    - name: expires_on
+      description: Expires on. Warehouse contract type DATE.
+    - name: plan_id
+      description: Plan id. Warehouse contract type BIGINT.
+    - name: plan_year
+      description: Plan year. Warehouse contract type BIGINT.
+    - name: record_version
+      description: Record version. Warehouse contract type INTEGER.
+    - name: recorded_at
+      description: Recorded at. Warehouse contract type TIMESTAMP.
+    - name: tier
+      description: Tier. Warehouse contract type VARCHAR.
+    - name: total_cents
+      description: Signed integer USD cents.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+- name: hris
+  schema: '{{ var(''warehouse_schema'', ''warehouse'') }}'
+  description: Committed hris observations with synthetic business dates and physical load timestamps.
+  config:
+    loaded_at_field: _loaded_at
+  tables:
+  - name: eligibility
+    description: Source-owned eligibility at employee_id, effective_on grain. Currency is integer USD
+      cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - employee_id
+          - effective_on
+    columns:
+    - name: effective_on
+      description: Effective on. Warehouse contract type DATE.
+    - name: eligibility_status
+      description: Eligibility status. Warehouse contract type VARCHAR.
+    - name: employee_id
+      description: Employee id. Warehouse contract type BIGINT.
+    - name: employer_id
+      description: Employer id. Warehouse contract type INTEGER.
+    - name: expires_on
+      description: Expires on. Warehouse contract type DATE.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: employees
+    description: Source-owned employees at employee_id grain. Currency is integer USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - employee_id
+    columns:
+    - name: age_band
+      description: Age band. Warehouse contract type VARCHAR.
+    - name: annual_compensation_cents
+      description: Signed integer USD cents.
+    - name: currently_eligible
+      description: Currently eligible. Warehouse contract type BOOLEAN.
+    - name: eligibility_on
+      description: Eligibility on. Warehouse contract type DATE.
+    - name: employee_id
+      description: Employee id. Warehouse contract type BIGINT.
+    - name: employer_employee_id
+      description: Employer employee id. Warehouse contract type VARCHAR.
+    - name: employer_id
+      description: Employer id. Warehouse contract type INTEGER.
+    - name: hired_on
+      description: Hired on. Warehouse contract type DATE.
+    - name: organization_id
+      description: Organization id. Warehouse contract type INTEGER.
+    - name: status
+      description: Status. Warehouse contract type VARCHAR.
+    - name: terminated_on
+      description: Terminated on. Warehouse contract type DATE.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: employer_history
+    description: Source-owned employer_history at employer_id, record_version grain. Currency is integer
+      USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - employer_id
+          - record_version
+    columns:
+    - name: effective_on
+      description: Effective on. Warehouse contract type DATE.
+    - name: employer_id
+      description: Employer id. Warehouse contract type INTEGER.
+    - name: expires_on
+      description: Expires on. Warehouse contract type DATE.
+    - name: record_version
+      description: Record version. Warehouse contract type INTEGER.
+    - name: recorded_at
+      description: Recorded at. Warehouse contract type TIMESTAMP.
+    - name: region
+      description: Region. Warehouse contract type VARCHAR.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: employers
+    description: Source-owned employers at employer_id grain. Currency is integer USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - employer_id
+    columns:
+    - name: administrative_fee_arrangement
+      description: Administrative fee arrangement. Warehouse contract type VARCHAR.
+    - name: billing_arrangement
+      description: Billing arrangement. Warehouse contract type VARCHAR.
+    - name: billing_frequency
+      description: Billing frequency. Warehouse contract type VARCHAR.
+    - name: employer_id
+      description: Employer id. Warehouse contract type INTEGER.
+    - name: employer_name
+      description: Employer name. Warehouse contract type VARCHAR.
+    - name: industry
+      description: Industry. Warehouse contract type VARCHAR.
+    - name: onboarded_on
+      description: Onboarded on. Warehouse contract type DATE.
+    - name: plan_year_start_month
+      description: Plan year start month. Warehouse contract type INTEGER.
+    - name: region
+      description: Region. Warehouse contract type VARCHAR.
+    - name: size_band
+      description: Size band. Warehouse contract type VARCHAR.
+    - name: status
+      description: Status. Warehouse contract type VARCHAR.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: employment_events
+    description: Source-owned employment_events at employment_event_id, record_version grain. Currency
+      is integer USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - employment_event_id
+          - record_version
+    columns:
+    - name: effective_on
+      description: Effective on. Warehouse contract type DATE.
+    - name: employee_id
+      description: Employee id. Warehouse contract type BIGINT.
+    - name: employer_id
+      description: Employer id. Warehouse contract type INTEGER.
+    - name: employment_event_id
+      description: Employment event id. Warehouse contract type BIGINT.
+    - name: event_at
+      description: Event at. Warehouse contract type TIMESTAMP.
+    - name: event_type
+      description: Event type. Warehouse contract type VARCHAR.
+    - name: organization_id
+      description: Organization id. Warehouse contract type INTEGER.
+    - name: record_version
+      description: Record version. Warehouse contract type INTEGER.
+    - name: recorded_at
+      description: Recorded at. Warehouse contract type TIMESTAMP.
+    - name: updated_at
+      description: Updated at. Warehouse contract type TIMESTAMP.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: organization
+    description: Source-owned organization at organization_id grain. Currency is integer USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - organization_id
+    columns:
+    - name: billing_location
+      description: Billing location. Warehouse contract type VARCHAR.
+    - name: business_unit
+      description: Business unit. Warehouse contract type VARCHAR.
+    - name: classification
+      description: Classification. Warehouse contract type VARCHAR.
+    - name: cost_center
+      description: Cost center. Warehouse contract type VARCHAR.
+    - name: department
+      description: Department. Warehouse contract type VARCHAR.
+    - name: employer_id
+      description: Employer id. Warehouse contract type INTEGER.
+    - name: employment_location
+      description: Employment location. Warehouse contract type VARCHAR.
+    - name: organization_id
+      description: Organization id. Warehouse contract type BIGINT.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+- name: payroll
+  schema: '{{ var(''warehouse_schema'', ''warehouse'') }}'
+  description: Committed payroll observations with synthetic business dates and physical load timestamps.
+  config:
+    loaded_at_field: _loaded_at
+  tables:
+  - name: pay_periods
+    description: Source-owned pay_periods at employer_id, service_month, installment grain. Currency is
+      integer USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - employer_id
+          - service_month
+          - installment
+    columns:
+    - name: effective_on
+      description: Effective on. Warehouse contract type DATE.
+    - name: employer_id
+      description: Employer id. Warehouse contract type INTEGER.
+    - name: expires_on
+      description: Expires on. Warehouse contract type DATE.
+    - name: installment
+      description: Installment. Warehouse contract type INTEGER.
+    - name: service_month
+      description: Service month. Warehouse contract type DATE.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: payroll_adjustments
+    description: Source-owned payroll_adjustments at coverage_id, service_month grain. Currency is integer
+      USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - coverage_id
+          - service_month
+    columns:
+    - name: amount_cents
+      description: Signed integer USD cents.
+    - name: coverage_id
+      description: Coverage id. Warehouse contract type BIGINT.
+    - name: employee_id
+      description: Employee id. Warehouse contract type BIGINT.
+    - name: employer_id
+      description: Employer id. Warehouse contract type INTEGER.
+    - name: posting_month
+      description: Posting month. Warehouse contract type DATE.
+    - name: reason
+      description: Reason. Warehouse contract type VARCHAR.
+    - name: service_month
+      description: Service month. Warehouse contract type DATE.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+  - name: payroll_items
+    description: Source-owned payroll_items at coverage_id, service_month, installment grain. Currency
+      is integer USD cents.
+    data_tests:
+    - grain:
+        arguments:
+          columns:
+          - coverage_id
+          - service_month
+          - installment
+    columns:
+    - name: contribution_cents
+      description: Signed integer USD cents.
+    - name: coverage_id
+      description: Coverage id. Warehouse contract type BIGINT.
+    - name: deduction_cents
+      description: Signed integer USD cents.
+    - name: employee_id
+      description: Employee id. Warehouse contract type BIGINT.
+    - name: employer_id
+      description: Employer id. Warehouse contract type INTEGER.
+    - name: funding
+      description: Funding. Warehouse contract type VARCHAR.
+    - name: installment
+      description: Installment. Warehouse contract type INTEGER.
+    - name: plan_id
+      description: Plan id. Warehouse contract type INTEGER.
+    - name: service_month
+      description: Service month. Warehouse contract type DATE.
+    - name: _received_at
+      description: Original UTC receipt, independent of business and load dates.
+    - name: _loaded_at
+      description: Warehouse insertion time used for incremental selection.
+    - name: _checkpoint
+      description: Committed staging checkpoint identifier.
+- name: audit
+  schema: audit
+  description: Restricted completeness metadata; never consumed as accepted benefit facts.
+  tables:
+  - name: source_files
+    description: One source file per warehouse checkpoint with business reporting period.
+  - name: checkpoints
+    description: One successfully integrated warehouse checkpoint.
+  - name: dependencies
+    description: Deferred warehouse evidence and resolution timestamp, with payload accessible only to
+      restricted model builders.
+  - name: dbt_delivery_observations
+    description: Latest copied operational manifest observation per physical or expected file.
