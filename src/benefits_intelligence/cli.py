@@ -12,10 +12,12 @@ from .settings import Settings
 
 
 def main() -> int:
-    if sys.argv[1:2] in (["ingestion"], ["warehouse"]):
+    if sys.argv[1:2] in (["ingestion"], ["warehouse"], ["reconciliation"]):
         try:
             if sys.argv[1] == "warehouse":
                 from .warehouse.cli import main as subcommand
+            elif sys.argv[1] == "reconciliation":
+                from .reconciliation.cli import main as subcommand
             else:
                 from .ingestion.cli import main as subcommand
         except ModuleNotFoundError as exc:

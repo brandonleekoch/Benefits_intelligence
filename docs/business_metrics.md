@@ -28,3 +28,18 @@ Use the first day of a service month for coverage and eligibility, calendar mont
 | Unresolved record reasons, unresolved relationships | Count distinct dependencies by source, dataset, period, employer where attributable, and rule | Multiple reasons can apply to a row. Do not sum reason counts for a unique record total |
 
 The premium comparison checks carrier line evidence for the period and conservatively requires all five master sources, required monthly coverage/election/rate/employment feeds and no observed relevant history gaps in the modeled corpus. There are independent payroll and administration completeness states. A historical pending file may become available after the current observed snapshot is refreshed. Structural validation can pass even while legitimate discrepancies remain visible.
+
+## Reconciliation and monitoring metrics
+
+| Metric | Model and grain | Definition |
+|---|---|---|
+| Supported overbilling and underbilling | reconciliation.financial_exposure by rule, run, employer, carrier and month | Positive and negative signed cents summarized separately as magnitudes |
+| Supported net and gross variance | Same exposure grain | Sum signed cents for net and absolute cents for gross. Carrier header controls contribute no exposure |
+| Preliminary residual | Same exposure grain | Signed difference when both amounts exist but rule evidence is incomplete. Null when no comparable amount exists |
+| Unavailable comparisons | reconciliation.results, run and classified comparison | Count grains with missing required amounts. Employer-month placeholders represent evidence gaps |
+| Open and resolved inventory | reconciliation.exception_inventory, stable exception ID | Count distinct identities by current status. Age is days from first detection |
+| Obligation correction | reconciliation.retroactive_adjustments, rule, run, employer, carrier, month and outcome | Revised less original expected cents where both amounts are known. Posted adjustments remain a distinct measure |
+| Pipeline freshness | reconciliation observability, local warehouse | Elapsed execution-clock time from the latest successful pipeline |
+| Due delivery completion | Same report, source, dataset and period | Scheduled files received by cutoff divided by scheduled files due by cutoff. General receipt counts include unscheduled deliveries |
+
+Financial charts need one run, one compatible financial rule grain and an explicit evidence outcome filter. Drill through employer, carrier, service month and exception ID. All monetary amounts are synthetic cents. See [reconciliation rules](reconciliation_rules.md) for evidence precedence and deduplication.
