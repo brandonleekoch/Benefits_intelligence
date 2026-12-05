@@ -1,0 +1,12 @@
+version: 2
+exposures:
+  - name: future_benefits_operations_dashboard
+    type: dashboard
+    maturity: low
+    description: Planned dashboard for coverage, financial and evidence indicators. No dashboard is deployed.
+    depends_on:
+      - ref('mart_executive_intelligence')
+      - ref('mart_billing_intelligence')
+      - ref('mart_data_observability')
+    owner:
+      name: Benefits Intelligence portfolio maintainer

@@ -1,0 +1,170 @@
+version: 2
+models:
+- name: mart_adjustment_posting
+  description: Mart adjustment posting for the source-aligned benefits star schema.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - employer_id
+        - adjustment_source
+        - service_month
+        - posting_month
+  columns:
+  - name: employer_id
+    description: Component of the declared grain.
+  - name: adjustment_source
+    description: Component of the declared grain.
+  - name: service_month
+    description: Component of the declared grain.
+  - name: posting_month
+    description: Component of the declared grain.
+- name: mart_billing_intelligence
+  description: One employer and service month. Rollups preserve preliminary versus supported residuals.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - employer_id
+        - service_month
+  columns:
+  - name: employer_id
+    description: Component of the declared grain.
+  - name: service_month
+    description: Component of the declared grain.
+  - name: expected_premium_cents
+    description: Sum of visible rated insured obligations in integer cents. Null when unavailable.
+  - name: invoiced_premium_cents
+    description: Sum of committed carrier premium lines in integer cents.
+  - name: preliminary_premium_residual_cents
+    description: Billed less expected cents over available rows. Partial evidence may cause the residual.
+  - name: supported_premium_residual_cents
+    description: Residual only when comparison-specific evidence is complete and no obligations lack a
+      visible rate.
+  - name: premium_comparison_status
+    description: Availability classification for premium comparison.
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - unavailable
+          - partial_available_evidence
+          - complete_available_evidence
+  - name: payroll_evidence
+    description: Schedule, stage, warehouse and backlog evidence for payroll detail.
+  - name: carrier_invoice_header_cents
+    description: Observed header totals separately from billed line evidence.
+  - name: administration_header_cents
+    description: Observed administrative invoice header total.
+- name: mart_data_observability
+  description: Mart data observability for the source-aligned benefits star schema.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - source_system
+        - dataset
+        - reporting_period
+  columns:
+  - name: source_system
+    description: Component of the declared grain.
+  - name: dataset
+    description: Component of the declared grain.
+  - name: reporting_period
+    description: Component of the declared grain.
+- name: mart_eligibility_intelligence
+  description: Mart eligibility intelligence for the source-aligned benefits star schema.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - employer_id
+        - service_month
+  columns:
+  - name: employer_id
+    description: Component of the declared grain.
+  - name: service_month
+    description: Component of the declared grain.
+- name: mart_enrollment_intelligence
+  description: Mart enrollment intelligence for the source-aligned benefits star schema.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - employer_id
+        - service_month
+  columns:
+  - name: employer_id
+    description: Component of the declared grain.
+  - name: service_month
+    description: Component of the declared grain.
+  - name: eligible_employees
+    description: Distinct employees eligible and observed active at month opening.
+  - name: covered_employees
+    description: Distinct employees with visible coverage at month opening, across benefits.
+  - name: covered_eligible_employees
+    description: Distinct intersection of eligible and covered employees.
+  - name: observed_enrollment_rate
+    description: Covered eligible employees divided by eligible employees. Null for missing or zero denominator.
+- name: mart_enrollment_mix
+  description: One employer, service month, category and coverage tier. Distinct people across slices
+    are non-additive.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - employer_id
+        - service_month
+        - category
+        - tier
+  columns:
+  - name: employer_id
+    description: Component of the declared grain.
+  - name: service_month
+    description: Component of the declared grain.
+  - name: category
+    description: Component of the declared grain.
+  - name: tier
+    description: Component of the declared grain.
+- name: mart_executive_intelligence
+  description: One employer-month summary with business measures and completeness evidence.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - employer_id
+        - service_month
+  columns:
+  - name: employer_id
+    description: Component of the declared grain.
+  - name: service_month
+    description: Component of the declared grain.
+- name: mart_operational_intelligence
+  description: One employer-month and case category, with separate creation, resolution and month-end
+    inventory measures.
+  data_tests:
+  - grain:
+      arguments:
+        columns:
+        - employer_id
+        - service_month
+        - category
+  columns:
+  - name: employer_id
+    description: Component of the declared grain.
+  - name: service_month
+    description: Component of the declared grain.
+  - name: category
+    description: Component of the declared grain.
+  - name: opened_cases
+    description: Cases created during the service month.
+  - name: resolved_cases
+    description: Cases resolved during this month, independent of creation month.
+  - name: open_at_month_end
+    description: Cases open immediately before the following month.
+  - name: operational_evidence
+    description: Availability of due case deliveries, staging quality and warehouse coverage.
+- name: mart_unresolved_relationships
+  description: One source dataset, reporting period, attributable employer and missing-relationship reason.
+    A row can have multiple reasons.
+  columns: []

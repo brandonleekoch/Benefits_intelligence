@@ -104,3 +104,25 @@ Use `load --checkpoint UUID` to replay one verified bundle, `load --replay` to c
 The local warehouse reconciled 44,505 small-profile rows and 1,915,868 development-profile rows to committed staging lineage. Representative enterprise loading covered selected datasets across all six sources. The [implementation report](reports/milestone_03.md) records exact coverage, unresolved dependencies, benchmark results, local constraints and validation commands. The [warehouse SQL learning lab](docs/learning/milestone_03.md) includes twelve exercises and worked solutions.
 
 The historical queries cover selected source entities. The warehouse retains observed invoices and unresolved dependency evidence for later reconciliation. Dimensional marts, dbt models and live cloud deployment are future work.
+
+## Milestone 4
+
+The standalone dbt project builds a source-aligned star schema and executive, enrollment, billing, eligibility, operations and observability marts from the committed PostgreSQL warehouse. Historical dims and premium queries use a declared UTC knowledge cutoff. The marts report file and dependency evidence separately from preliminary residuals, with null amounts when inputs are unavailable.
+
+See the [dbt architecture](docs/dbt_architecture.md), [dimensional model](docs/dimensional_modeling.md), [metric definitions](docs/business_metrics.md), and [learning lab](docs/learning/milestone_04.md). Snowflake profile and SQL dispatch are prepared for separately authorized integration.
+
+### Run the local dbt project
+
+Use a loaded warehouse and its matching Milestone 2 ledger. Set `BENEFITS_LEDGER_DSN` and `BENEFITS_WAREHOUSE_DSN` as for Milestone 3. Set the `BENEFITS_DBT_DATABASE` and PostgreSQL environment variables from [the profile template](dbt/benefits_intelligence/profiles.yml). Supply credentials through the environment and choose a dedicated analytics schema.
+
+```sh
+uv sync --locked --extra ingestion
+uv run --locked --extra ingestion python dbt/benefits_intelligence/import_delivery_metadata.py
+cd dbt/benefits_intelligence
+uv sync --locked
+uv run --locked dbt debug --profiles-dir .
+uv run --locked dbt build --profiles-dir .
+uv run --locked dbt docs generate --profiles-dir .
+```
+
+The default context covers January through December 2023 with knowledge cutoff March 1, 2024 UTC. For the six-month small profile add `--vars '{end_month: "2023-07-01"}'` to build and docs commands. Rebuild dependencies if the reporting context changes. Generated manifests and catalog output remain local under `target/`. The complete local builds passed 73 models and 75 tests each. Development reported 496,853 coverage-month rows and 463,667 insured premium obligations. The enterprise billing/observability subset built 45 models and kept unavailable financial inputs null. See the [implementation report](reports/milestone_04.md) for measured validation, incremental equivalence, and representative enterprise coverage.

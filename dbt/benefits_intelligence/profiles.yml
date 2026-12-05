@@ -1,0 +1,24 @@
+benefits_intelligence:
+  target: postgres
+  outputs:
+    postgres:
+      type: postgres
+      host: "{{ env_var('BENEFITS_DBT_HOST', '127.0.0.1') }}"
+      port: "{{ env_var('BENEFITS_DBT_PORT', '55432') | int }}"
+      user: "{{ env_var('BENEFITS_DBT_USER', 'postgres') }}"
+      password: "{{ env_var('BENEFITS_DBT_PASSWORD') }}"
+      dbname: "{{ env_var('BENEFITS_DBT_DATABASE') }}"
+      schema: "{{ env_var('BENEFITS_DBT_SCHEMA', 'benefits_analytics') }}"
+      threads: "{{ env_var('BENEFITS_DBT_THREADS', '2') | int }}"
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('BENEFITS_SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('BENEFITS_SNOWFLAKE_USER') }}"
+      password: "{{ env_var('BENEFITS_SNOWFLAKE_PASSWORD') }}"
+      database: "{{ env_var('BENEFITS_SNOWFLAKE_DATABASE') }}"
+      warehouse: "{{ env_var('BENEFITS_SNOWFLAKE_WAREHOUSE') }}"
+      role: "{{ env_var('BENEFITS_SNOWFLAKE_ROLE') }}"
+      schema: "{{ env_var('BENEFITS_DBT_SCHEMA', 'BENEFITS_ANALYTICS') | upper }}"
+      session_parameters:
+        TIMEZONE: UTC
+      threads: 2

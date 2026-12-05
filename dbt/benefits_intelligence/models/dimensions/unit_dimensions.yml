@@ -1,0 +1,19 @@
+version: 2
+unit_tests:
+  - name: employer_change_preserves_earlier_region
+    model: dim_employer
+    overrides:
+      vars:
+        knowledge_at: '2023-03-10 00:00:00'
+    given:
+      - input: ref('stg_hris__employer_history')
+        rows:
+          - {employer_id: 1, region: Midwest, effective_on: '2023-01-01', record_version: 1, recorded_at: '2023-01-01', _received_at: '2023-01-02'}
+          - {employer_id: 1, region: West, effective_on: '2023-03-01', record_version: 2, recorded_at: '2023-03-02', _received_at: '2023-03-05'}
+      - input: ref('stg_hris__employers')
+        rows:
+          - {employer_id: 1, employer_name: Example Employer, industry: Services, region: Midwest, onboarded_on: '2023-01-01', administrative_fee_arrangement: monthly, _received_at: '2023-01-02'}
+    expect:
+      rows:
+        - {employer_id: 1, region: Midwest, effective_on: '2023-01-01', expires_on: '2023-03-01', is_current: false}
+        - {employer_id: 1, region: West, effective_on: '2023-03-01', expires_on: null, is_current: true}

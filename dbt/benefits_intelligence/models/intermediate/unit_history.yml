@@ -1,0 +1,87 @@
+version: 2
+unit_tests:
+  - name: late_termination_does_not_end_earlier_knowledge
+    model: int_employment_intervals
+    overrides:
+      vars:
+        knowledge_at: '2023-03-19 00:00:00'
+    given: &employment_input
+      - input: ref('stg_hris__employment_events')
+        rows:
+          - {employment_event_id: 1, employee_id: 5, employer_id: 2, organization_id: 10, record_version: 1, effective_on: '2023-02-01', event_type: hire, recorded_at: '2023-02-01', _received_at: '2023-02-02'}
+          - {employment_event_id: 2, employee_id: 5, employer_id: 2, organization_id: 11, record_version: 1, effective_on: '2023-03-01', event_type: transfer, recorded_at: '2023-03-01', _received_at: '2023-03-02'}
+          - {employment_event_id: 3, employee_id: 5, employer_id: 2, organization_id: 11, record_version: 1, effective_on: '2023-03-10', event_type: termination, recorded_at: '2023-03-11', _received_at: '2023-03-20'}
+    expect:
+      rows:
+        - {employee_id: 5, organization_id: 10, effective_on: '2023-02-01', expires_on: '2023-03-01', employment_status: active}
+        - {employee_id: 5, organization_id: 11, effective_on: '2023-03-01', expires_on: null, employment_status: active}
+  - name: later_knowledge_closes_department_assignment
+    model: int_employment_intervals
+    overrides:
+      vars:
+        knowledge_at: '2023-03-20 00:00:00'
+    given: *employment_input
+    expect:
+      rows:
+        - {employee_id: 5, organization_id: 10, effective_on: '2023-02-01', expires_on: '2023-03-01', employment_status: active}
+        - {employee_id: 5, organization_id: 11, effective_on: '2023-03-01', expires_on: '2023-03-10', employment_status: active}
+        - {employee_id: 5, organization_id: 11, effective_on: '2023-03-10', expires_on: null, employment_status: terminated}
+  - name: original_election_before_retroactive_receipt
+    model: int_latest_elections
+    overrides:
+      vars:
+        knowledge_at: '2023-03-17 23:59:59'
+    given: &election_input
+      - input: ref('stg_enrollment__elections')
+        rows:
+          - {election_id: 7, record_version: 1, effective_on: '2023-03-01', tier: employee, recorded_at: '2023-03-01', _received_at: '2023-03-02'}
+          - {election_id: 7, record_version: 2, effective_on: '2023-03-01', tier: family, recorded_at: '2023-03-16', _received_at: '2023-03-18'}
+    expect:
+      rows: [{election_id: 7, record_version: 1, tier: employee}]
+  - name: retroactive_election_keeps_effective_date
+    model: int_latest_elections
+    overrides:
+      vars:
+        knowledge_at: '2023-03-18 00:00:00'
+    given: *election_input
+    expect:
+      rows: [{election_id: 7, record_version: 2, effective_on: '2023-03-01', tier: family}]
+  - name: late_rate_revision_selects_exact_cents
+    model: int_rate_versions
+    overrides:
+      vars:
+        knowledge_at: '2023-03-12 00:00:00'
+    given:
+      - input: ref('stg_enrollment__rates')
+        rows:
+          - {plan_id: 1, tier: employee, effective_on: '2023-03-01', expires_on: '2023-04-01', record_version: 1, total_cents: 50001, employer_percent: 80, recorded_at: '2023-03-01', _received_at: '2023-03-01'}
+          - {plan_id: 1, tier: employee, effective_on: '2023-03-01', expires_on: '2023-04-01', record_version: 2, total_cents: 60003, employer_percent: 80, recorded_at: '2023-03-11', _received_at: '2023-03-12'}
+    expect:
+      rows: [{plan_id: 1, tier: employee, record_version: 2, total_cents: 60003}]
+  - name: missing_parent_excludes_eligibility
+    model: int_eligibility_monthly
+    given:
+      - input: ref('stg_hris__eligibility')
+        rows: &resolution_eligibility
+          - {employee_id: 5, employer_id: 2, effective_on: '2023-02-01', expires_on: '2023-04-01', eligibility_status: eligible, _received_at: '2023-02-02'}
+      - input: ref('int_months')
+        rows: &resolution_months
+          - {service_month: '2023-03-01'}
+          - {service_month: '2023-04-01'}
+      - input: ref('dim_employee')
+        rows: []
+    expect:
+      rows: []
+  - name: available_parent_enables_one_eligible_employee_month
+    model: int_eligibility_monthly
+    given:
+      - input: ref('stg_hris__eligibility')
+        rows: *resolution_eligibility
+      - input: ref('int_months')
+        rows: *resolution_months
+      - input: ref('dim_employee')
+        rows:
+          - {employee_id: 5, employer_id: 2, employee_key: historical-v1, effective_on: '2023-02-01', expires_on: '2023-04-01', employment_status: active}
+    expect:
+      rows:
+        - {employee_id: 5, employer_id: 2, employee_key: historical-v1, service_month: '2023-03-01'}

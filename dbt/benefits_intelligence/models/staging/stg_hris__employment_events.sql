@@ -1,0 +1,22 @@
+select
+    effective_on,
+    employee_id,
+    employer_id,
+    employment_event_id,
+    {{ utc_timestamp('event_at') }} as event_at,
+    event_type,
+    organization_id,
+    record_version,
+    {{ utc_timestamp('recorded_at') }} as recorded_at,
+    {{ utc_timestamp('updated_at') }} as updated_at,
+    _file_id,
+    _checkpoint,
+    _checksum,
+    _run_id,
+    _schema_version,
+    _record_id,
+    _record_version,
+    {{ utc_timestamp('_received_at') }} as _received_at,
+    {{ utc_timestamp('_ingested_at') }} as _ingested_at,
+    {{ utc_timestamp('_loaded_at') }} as _loaded_at
+from {{ source('hris', 'employment_events') }}
