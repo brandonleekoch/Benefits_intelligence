@@ -4,4 +4,5 @@
 2. Local Spark staging and quarantine with a PostgreSQL control ledger, idempotent incremental processing and a Glue-compatible entry point.
 3. Source-aligned PostgreSQL integration with typed financial data, version history, dependency resolution and prepared Snowflake SQL.
 4. Local dbt star schema, source-aware marts, historical tests, incremental models, and metric definitions.
-5. Validate the semantic layer and reconciliation outputs with a separately approved BI implementation or Snowflake pilot.
+5. Exact-cent reconciliation, auditable exceptions and local pipeline observability.
+6. Build BI reporting over the versioned reconciliation, exception and completeness marts.

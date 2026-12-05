@@ -126,3 +126,13 @@ uv run --locked dbt docs generate --profiles-dir .
 ```
 
 The default context covers January through December 2023 with knowledge cutoff March 1, 2024 UTC. For the six-month small profile add `--vars '{end_month: "2023-07-01"}'` to build and docs commands. Rebuild dependencies if the reporting context changes. Generated manifests and catalog output remain local under `target/`. The complete local builds passed 73 models and 75 tests each. Development reported 496,853 coverage-month rows and 463,667 insured premium obligations. The enterprise billing/observability subset built 45 models and kept unavailable financial inputs null. See the [implementation report](reports/milestone_04.md) for measured validation, incremental equivalence, and representative enterprise coverage.
+
+## Milestone 5
+
+Local PostgreSQL reconciliation evaluates carrier premiums, invoice controls and insured payroll allocations with rule-specific evidence gates. The exception registry preserves investigation and resolution history. The local runner validates committed staging, loads the warehouse, runs dbt, imports real execution evidence and publishes a reconciliation evaluation.
+
+- [Reconciliation architecture](docs/reconciliation_architecture.md) and [rule catalog](docs/reconciliation_rules.md)
+- [Exception management](docs/exception_management.md) and [operational quickstart](docs/data_observability.md)
+- [Validation report](reports/milestone_05.md) and [hands-on SQL exercises](docs/learning/milestone_05.md)
+
+All findings are synthetic. The [roadmap](docs/roadmap.md) reserves BI reporting for Milestone 6.
