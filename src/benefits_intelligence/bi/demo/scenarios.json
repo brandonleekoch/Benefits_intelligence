@@ -1,0 +1,828 @@
+[
+  {
+    "title": "Missing expected carrier charge",
+    "group": "Complete evidence",
+    "explanation": "The complete carrier header and line scope proved absence of the otherwise expected charge.",
+    "cases": [
+      {
+        "rule": "CARRIER_PREMIUM",
+        "service_month": "2023-03-01",
+        "known_at": "2023-05-01 00:00:00+00:00",
+        "run_id": "3550019d-80b2-4dae-962f-7ed665e130fd",
+        "exception_id": "b9943ff75501d09b83fece58da4dd4f5",
+        "outcome": "supported_discrepancy",
+        "expected_cents": 50001,
+        "observed_cents": 0,
+        "signed_cents": -50001,
+        "status": "open",
+        "label": "Missing expected carrier charge",
+        "files": [
+          {
+            "file_id": "carrier_lines-fixture-11",
+            "checkpoint": "00000000-0000-0000-0000-00000000006f",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d3",
+            "dataset": "carrier_lines"
+          },
+          {
+            "file_id": "carrier_lines-fixture-22",
+            "checkpoint": "00000000-0000-0000-0000-00000000007a",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000de",
+            "dataset": "carrier_lines"
+          },
+          {
+            "file_id": "coverage-fixture-19",
+            "checkpoint": "00000000-0000-0000-0000-000000000077",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000db",
+            "dataset": "coverage"
+          },
+          {
+            "file_id": "coverage-fixture-21",
+            "checkpoint": "00000000-0000-0000-0000-000000000079",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000dd",
+            "dataset": "coverage"
+          },
+          {
+            "file_id": "coverage-fixture-7",
+            "checkpoint": "00000000-0000-0000-0000-00000000006b",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000cf",
+            "dataset": "coverage"
+          },
+          {
+            "file_id": "elections-fixture-18",
+            "checkpoint": "00000000-0000-0000-0000-000000000076",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000da",
+            "dataset": "elections"
+          },
+          {
+            "file_id": "elections-fixture-20",
+            "checkpoint": "00000000-0000-0000-0000-000000000078",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000dc",
+            "dataset": "elections"
+          },
+          {
+            "file_id": "elections-fixture-6",
+            "checkpoint": "00000000-0000-0000-0000-00000000006a",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000ce",
+            "dataset": "elections"
+          },
+          {
+            "file_id": "payroll_items-fixture-14",
+            "checkpoint": "00000000-0000-0000-0000-000000000072",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d6",
+            "dataset": "payroll_items"
+          },
+          {
+            "file_id": "payroll_items-fixture-15",
+            "checkpoint": "00000000-0000-0000-0000-000000000073",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d7",
+            "dataset": "payroll_items"
+          },
+          {
+            "file_id": "rates-fixture-8",
+            "checkpoint": "00000000-0000-0000-0000-00000000006c",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d0",
+            "dataset": "rates"
+          },
+          {
+            "file_id": "rates-fixture-9",
+            "checkpoint": "00000000-0000-0000-0000-00000000006d",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d1",
+            "dataset": "rates"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Unexpected carrier charge",
+    "group": "Complete evidence",
+    "explanation": "Source evidence shows a waived election and an observed carrier line.",
+    "cases": [
+      {
+        "rule": "CARRIER_PREMIUM",
+        "service_month": "2023-03-01",
+        "known_at": "2023-05-01 00:00:00+00:00",
+        "run_id": "3550019d-80b2-4dae-962f-7ed665e130fd",
+        "exception_id": "d1940bbb2a53a841a4ce2ccadbcb83d4",
+        "outcome": "supported_discrepancy",
+        "expected_cents": 0,
+        "observed_cents": 2000,
+        "signed_cents": 2000,
+        "status": "open",
+        "label": "Unexpected carrier charge",
+        "files": [
+          {
+            "file_id": "carrier_lines-fixture-11",
+            "checkpoint": "00000000-0000-0000-0000-00000000006f",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d3",
+            "dataset": "carrier_lines"
+          },
+          {
+            "file_id": "carrier_lines-fixture-22",
+            "checkpoint": "00000000-0000-0000-0000-00000000007a",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000de",
+            "dataset": "carrier_lines"
+          },
+          {
+            "file_id": "coverage-fixture-19",
+            "checkpoint": "00000000-0000-0000-0000-000000000077",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000db",
+            "dataset": "coverage"
+          },
+          {
+            "file_id": "coverage-fixture-21",
+            "checkpoint": "00000000-0000-0000-0000-000000000079",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000dd",
+            "dataset": "coverage"
+          },
+          {
+            "file_id": "coverage-fixture-7",
+            "checkpoint": "00000000-0000-0000-0000-00000000006b",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000cf",
+            "dataset": "coverage"
+          },
+          {
+            "file_id": "elections-fixture-18",
+            "checkpoint": "00000000-0000-0000-0000-000000000076",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000da",
+            "dataset": "elections"
+          },
+          {
+            "file_id": "elections-fixture-20",
+            "checkpoint": "00000000-0000-0000-0000-000000000078",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000dc",
+            "dataset": "elections"
+          },
+          {
+            "file_id": "elections-fixture-6",
+            "checkpoint": "00000000-0000-0000-0000-00000000006a",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000ce",
+            "dataset": "elections"
+          },
+          {
+            "file_id": "payroll_items-fixture-14",
+            "checkpoint": "00000000-0000-0000-0000-000000000072",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d6",
+            "dataset": "payroll_items"
+          },
+          {
+            "file_id": "payroll_items-fixture-15",
+            "checkpoint": "00000000-0000-0000-0000-000000000073",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d7",
+            "dataset": "payroll_items"
+          },
+          {
+            "file_id": "rates-fixture-8",
+            "checkpoint": "00000000-0000-0000-0000-00000000006c",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d0",
+            "dataset": "rates"
+          },
+          {
+            "file_id": "rates-fixture-9",
+            "checkpoint": "00000000-0000-0000-0000-00000000006d",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d1",
+            "dataset": "rates"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Missing payroll deduction",
+    "group": "Complete evidence",
+    "explanation": "Both pay periods and required feeds establish completeness for the monthly comparison.",
+    "cases": [
+      {
+        "rule": "PAYROLL_EMPLOYEE",
+        "service_month": "2023-03-01",
+        "known_at": "2023-05-01 00:00:00+00:00",
+        "run_id": "3550019d-80b2-4dae-962f-7ed665e130fd",
+        "exception_id": "d09ee724dc1a72737416aab066e12eb1",
+        "outcome": "supported_discrepancy",
+        "expected_cents": 10001,
+        "observed_cents": 0,
+        "signed_cents": -10001,
+        "status": "open",
+        "label": "Missing payroll deduction",
+        "files": [
+          {
+            "file_id": "carrier_lines-fixture-11",
+            "checkpoint": "00000000-0000-0000-0000-00000000006f",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d3",
+            "dataset": "carrier_lines"
+          },
+          {
+            "file_id": "carrier_lines-fixture-22",
+            "checkpoint": "00000000-0000-0000-0000-00000000007a",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000de",
+            "dataset": "carrier_lines"
+          },
+          {
+            "file_id": "coverage-fixture-19",
+            "checkpoint": "00000000-0000-0000-0000-000000000077",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000db",
+            "dataset": "coverage"
+          },
+          {
+            "file_id": "coverage-fixture-21",
+            "checkpoint": "00000000-0000-0000-0000-000000000079",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000dd",
+            "dataset": "coverage"
+          },
+          {
+            "file_id": "coverage-fixture-7",
+            "checkpoint": "00000000-0000-0000-0000-00000000006b",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000cf",
+            "dataset": "coverage"
+          },
+          {
+            "file_id": "elections-fixture-18",
+            "checkpoint": "00000000-0000-0000-0000-000000000076",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000da",
+            "dataset": "elections"
+          },
+          {
+            "file_id": "elections-fixture-20",
+            "checkpoint": "00000000-0000-0000-0000-000000000078",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000dc",
+            "dataset": "elections"
+          },
+          {
+            "file_id": "elections-fixture-6",
+            "checkpoint": "00000000-0000-0000-0000-00000000006a",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000ce",
+            "dataset": "elections"
+          },
+          {
+            "file_id": "payroll_items-fixture-14",
+            "checkpoint": "00000000-0000-0000-0000-000000000072",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d6",
+            "dataset": "payroll_items"
+          },
+          {
+            "file_id": "payroll_items-fixture-15",
+            "checkpoint": "00000000-0000-0000-0000-000000000073",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d7",
+            "dataset": "payroll_items"
+          },
+          {
+            "file_id": "rates-fixture-8",
+            "checkpoint": "00000000-0000-0000-0000-00000000006c",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d0",
+            "dataset": "rates"
+          },
+          {
+            "file_id": "rates-fixture-9",
+            "checkpoint": "00000000-0000-0000-0000-00000000006d",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d1",
+            "dataset": "rates"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Incorrect premium rate",
+    "group": "Complete evidence",
+    "explanation": "A 50,001-cent applicable obligation was compared with the 51,001-cent carrier charge.",
+    "cases": [
+      {
+        "rule": "CARRIER_PREMIUM",
+        "service_month": "2023-03-01",
+        "known_at": "2023-05-01 00:00:00+00:00",
+        "run_id": "d9b51eb1-128a-4ae5-911c-cc455897e5b3",
+        "exception_id": "42478be03fe3f6ded2a9bbfe746174fb",
+        "outcome": "supported_discrepancy",
+        "expected_cents": 50001,
+        "observed_cents": 51001,
+        "signed_cents": 1000,
+        "status": "open",
+        "label": "Original",
+        "files": [
+          {
+            "file_id": "carrier_lines-fixture-11",
+            "checkpoint": "00000000-0000-0000-0000-00000000006f",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d3",
+            "dataset": "carrier_lines"
+          },
+          {
+            "file_id": "coverage-fixture-7",
+            "checkpoint": "00000000-0000-0000-0000-00000000006b",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000cf",
+            "dataset": "coverage"
+          },
+          {
+            "file_id": "elections-fixture-6",
+            "checkpoint": "00000000-0000-0000-0000-00000000006a",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000ce",
+            "dataset": "elections"
+          },
+          {
+            "file_id": "payroll_items-fixture-14",
+            "checkpoint": "00000000-0000-0000-0000-000000000072",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d6",
+            "dataset": "payroll_items"
+          },
+          {
+            "file_id": "payroll_items-fixture-15",
+            "checkpoint": "00000000-0000-0000-0000-000000000073",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d7",
+            "dataset": "payroll_items"
+          },
+          {
+            "file_id": "rates-fixture-8",
+            "checkpoint": "00000000-0000-0000-0000-00000000006c",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d0",
+            "dataset": "rates"
+          },
+          {
+            "file_id": "rates-fixture-9",
+            "checkpoint": "00000000-0000-0000-0000-00000000006d",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d1",
+            "dataset": "rates"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Retroactive family coverage",
+    "group": "Historical corrections",
+    "explanation": "The original month is unchanged. A family election later revised the applicable obligation.",
+    "cases": [
+      {
+        "rule": "CARRIER_PREMIUM",
+        "service_month": "2023-03-01",
+        "known_at": "2023-05-01 00:00:00+00:00",
+        "run_id": "d9b51eb1-128a-4ae5-911c-cc455897e5b3",
+        "exception_id": "42478be03fe3f6ded2a9bbfe746174fb",
+        "outcome": "supported_discrepancy",
+        "expected_cents": 50001,
+        "observed_cents": 51001,
+        "signed_cents": 1000,
+        "status": "open",
+        "label": "Original",
+        "files": [
+          {
+            "file_id": "carrier_lines-fixture-11",
+            "checkpoint": "00000000-0000-0000-0000-00000000006f",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d3",
+            "dataset": "carrier_lines"
+          },
+          {
+            "file_id": "coverage-fixture-7",
+            "checkpoint": "00000000-0000-0000-0000-00000000006b",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000cf",
+            "dataset": "coverage"
+          },
+          {
+            "file_id": "elections-fixture-6",
+            "checkpoint": "00000000-0000-0000-0000-00000000006a",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000ce",
+            "dataset": "elections"
+          },
+          {
+            "file_id": "payroll_items-fixture-14",
+            "checkpoint": "00000000-0000-0000-0000-000000000072",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d6",
+            "dataset": "payroll_items"
+          },
+          {
+            "file_id": "payroll_items-fixture-15",
+            "checkpoint": "00000000-0000-0000-0000-000000000073",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d7",
+            "dataset": "payroll_items"
+          },
+          {
+            "file_id": "rates-fixture-8",
+            "checkpoint": "00000000-0000-0000-0000-00000000006c",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d0",
+            "dataset": "rates"
+          },
+          {
+            "file_id": "rates-fixture-9",
+            "checkpoint": "00000000-0000-0000-0000-00000000006d",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d1",
+            "dataset": "rates"
+          }
+        ]
+      },
+      {
+        "rule": "CARRIER_PREMIUM",
+        "service_month": "2023-03-01",
+        "known_at": "2023-07-01 00:00:00+00:00",
+        "run_id": "7b47bb65-f2f6-458d-9ce6-d63fae92b597",
+        "exception_id": "42478be03fe3f6ded2a9bbfe746174fb",
+        "outcome": "supported_discrepancy",
+        "expected_cents": 92003,
+        "observed_cents": 50001,
+        "signed_cents": -42002,
+        "status": "reopened",
+        "label": "Family tier received",
+        "files": [
+          {
+            "file_id": "carrier_adjustments-fixture-16",
+            "checkpoint": "00000000-0000-0000-0000-000000000074",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d8",
+            "dataset": "carrier_adjustments"
+          },
+          {
+            "file_id": "carrier_lines-fixture-11",
+            "checkpoint": "00000000-0000-0000-0000-00000000006f",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d3",
+            "dataset": "carrier_lines"
+          },
+          {
+            "file_id": "coverage-fixture-7",
+            "checkpoint": "00000000-0000-0000-0000-00000000006b",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000cf",
+            "dataset": "coverage"
+          },
+          {
+            "file_id": "elections-fixture-17",
+            "checkpoint": "00000000-0000-0000-0000-000000000075",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d9",
+            "dataset": "elections"
+          },
+          {
+            "file_id": "elections-fixture-6",
+            "checkpoint": "00000000-0000-0000-0000-00000000006a",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000ce",
+            "dataset": "elections"
+          },
+          {
+            "file_id": "payroll_items-fixture-14",
+            "checkpoint": "00000000-0000-0000-0000-000000000072",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d6",
+            "dataset": "payroll_items"
+          },
+          {
+            "file_id": "payroll_items-fixture-15",
+            "checkpoint": "00000000-0000-0000-0000-000000000073",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d7",
+            "dataset": "payroll_items"
+          },
+          {
+            "file_id": "rates-fixture-8",
+            "checkpoint": "00000000-0000-0000-0000-00000000006c",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d0",
+            "dataset": "rates"
+          },
+          {
+            "file_id": "rates-fixture-9",
+            "checkpoint": "00000000-0000-0000-0000-00000000006d",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d1",
+            "dataset": "rates"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Late employment termination",
+    "group": "Historical corrections",
+    "explanation": "The March termination arrived later. The same March charge remained visible after coverage ended.",
+    "cases": [
+      {
+        "rule": "CARRIER_PREMIUM",
+        "service_month": "2023-03-01",
+        "known_at": "2023-07-01 00:00:00+00:00",
+        "run_id": "7b47bb65-f2f6-458d-9ce6-d63fae92b597",
+        "exception_id": "42478be03fe3f6ded2a9bbfe746174fb",
+        "outcome": "supported_discrepancy",
+        "expected_cents": 92003,
+        "observed_cents": 50001,
+        "signed_cents": -42002,
+        "status": "reopened",
+        "label": "Before termination receipt",
+        "files": [
+          {
+            "file_id": "carrier_adjustments-fixture-16",
+            "checkpoint": "00000000-0000-0000-0000-000000000074",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d8",
+            "dataset": "carrier_adjustments"
+          },
+          {
+            "file_id": "carrier_lines-fixture-11",
+            "checkpoint": "00000000-0000-0000-0000-00000000006f",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d3",
+            "dataset": "carrier_lines"
+          },
+          {
+            "file_id": "coverage-fixture-7",
+            "checkpoint": "00000000-0000-0000-0000-00000000006b",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000cf",
+            "dataset": "coverage"
+          },
+          {
+            "file_id": "elections-fixture-17",
+            "checkpoint": "00000000-0000-0000-0000-000000000075",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d9",
+            "dataset": "elections"
+          },
+          {
+            "file_id": "elections-fixture-6",
+            "checkpoint": "00000000-0000-0000-0000-00000000006a",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000ce",
+            "dataset": "elections"
+          },
+          {
+            "file_id": "payroll_items-fixture-14",
+            "checkpoint": "00000000-0000-0000-0000-000000000072",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d6",
+            "dataset": "payroll_items"
+          },
+          {
+            "file_id": "payroll_items-fixture-15",
+            "checkpoint": "00000000-0000-0000-0000-000000000073",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d7",
+            "dataset": "payroll_items"
+          },
+          {
+            "file_id": "rates-fixture-8",
+            "checkpoint": "00000000-0000-0000-0000-00000000006c",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d0",
+            "dataset": "rates"
+          },
+          {
+            "file_id": "rates-fixture-9",
+            "checkpoint": "00000000-0000-0000-0000-00000000006d",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d1",
+            "dataset": "rates"
+          }
+        ]
+      },
+      {
+        "rule": "CARRIER_PREMIUM",
+        "service_month": "2023-03-01",
+        "known_at": "2023-08-01 00:00:00+00:00",
+        "run_id": "0d186d69-8fa9-4eb9-a384-8e4cce6d72c1",
+        "exception_id": "42478be03fe3f6ded2a9bbfe746174fb",
+        "outcome": "supported_discrepancy",
+        "expected_cents": 0,
+        "observed_cents": 50001,
+        "signed_cents": 50001,
+        "status": "reopened",
+        "label": "After termination receipt",
+        "files": [
+          {
+            "file_id": "carrier_adjustments-fixture-16",
+            "checkpoint": "00000000-0000-0000-0000-000000000074",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d8",
+            "dataset": "carrier_adjustments"
+          },
+          {
+            "file_id": "carrier_lines-fixture-11",
+            "checkpoint": "00000000-0000-0000-0000-00000000006f",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d3",
+            "dataset": "carrier_lines"
+          },
+          {
+            "file_id": "coverage-fixture-7",
+            "checkpoint": "00000000-0000-0000-0000-00000000006b",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000cf",
+            "dataset": "coverage"
+          },
+          {
+            "file_id": "elections-fixture-17",
+            "checkpoint": "00000000-0000-0000-0000-000000000075",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d9",
+            "dataset": "elections"
+          },
+          {
+            "file_id": "elections-fixture-6",
+            "checkpoint": "00000000-0000-0000-0000-00000000006a",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000ce",
+            "dataset": "elections"
+          },
+          {
+            "file_id": "employment_events-fixture-18",
+            "checkpoint": "00000000-0000-0000-0000-000000000076",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000da",
+            "dataset": "employment_events"
+          },
+          {
+            "file_id": "payroll_items-fixture-14",
+            "checkpoint": "00000000-0000-0000-0000-000000000072",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d6",
+            "dataset": "payroll_items"
+          },
+          {
+            "file_id": "payroll_items-fixture-15",
+            "checkpoint": "00000000-0000-0000-0000-000000000073",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d7",
+            "dataset": "payroll_items"
+          },
+          {
+            "file_id": "rates-fixture-8",
+            "checkpoint": "00000000-0000-0000-0000-00000000006c",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d0",
+            "dataset": "rates"
+          },
+          {
+            "file_id": "rates-fixture-9",
+            "checkpoint": "00000000-0000-0000-0000-00000000006d",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d1",
+            "dataset": "rates"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Resolution and reopening",
+    "group": "Historical corrections",
+    "explanation": "A posted adjustment resolved the original comparison. A later family election reopened the same exception identity.",
+    "cases": [
+      {
+        "rule": "CARRIER_PREMIUM",
+        "service_month": "2023-03-01",
+        "known_at": "2023-05-01 00:00:00+00:00",
+        "run_id": "d9b51eb1-128a-4ae5-911c-cc455897e5b3",
+        "exception_id": "42478be03fe3f6ded2a9bbfe746174fb",
+        "outcome": "supported_discrepancy",
+        "expected_cents": 50001,
+        "observed_cents": 51001,
+        "signed_cents": 1000,
+        "status": "open",
+        "label": "Open",
+        "files": [
+          {
+            "file_id": "carrier_lines-fixture-11",
+            "checkpoint": "00000000-0000-0000-0000-00000000006f",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d3",
+            "dataset": "carrier_lines"
+          },
+          {
+            "file_id": "coverage-fixture-7",
+            "checkpoint": "00000000-0000-0000-0000-00000000006b",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000cf",
+            "dataset": "coverage"
+          },
+          {
+            "file_id": "elections-fixture-6",
+            "checkpoint": "00000000-0000-0000-0000-00000000006a",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000ce",
+            "dataset": "elections"
+          },
+          {
+            "file_id": "payroll_items-fixture-14",
+            "checkpoint": "00000000-0000-0000-0000-000000000072",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d6",
+            "dataset": "payroll_items"
+          },
+          {
+            "file_id": "payroll_items-fixture-15",
+            "checkpoint": "00000000-0000-0000-0000-000000000073",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d7",
+            "dataset": "payroll_items"
+          },
+          {
+            "file_id": "rates-fixture-8",
+            "checkpoint": "00000000-0000-0000-0000-00000000006c",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d0",
+            "dataset": "rates"
+          },
+          {
+            "file_id": "rates-fixture-9",
+            "checkpoint": "00000000-0000-0000-0000-00000000006d",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d1",
+            "dataset": "rates"
+          }
+        ]
+      },
+      {
+        "rule": "CARRIER_PREMIUM",
+        "service_month": "2023-03-01",
+        "known_at": "2023-06-01 00:00:00+00:00",
+        "run_id": "33c9f9f0-2030-4759-bde1-efc80fc24d37",
+        "exception_id": "42478be03fe3f6ded2a9bbfe746174fb",
+        "outcome": "reconciled",
+        "expected_cents": 50001,
+        "observed_cents": 50001,
+        "signed_cents": 0,
+        "status": "resolved",
+        "label": "Posted adjustment",
+        "files": [
+          {
+            "file_id": "carrier_adjustments-fixture-16",
+            "checkpoint": "00000000-0000-0000-0000-000000000074",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d8",
+            "dataset": "carrier_adjustments"
+          },
+          {
+            "file_id": "carrier_lines-fixture-11",
+            "checkpoint": "00000000-0000-0000-0000-00000000006f",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d3",
+            "dataset": "carrier_lines"
+          },
+          {
+            "file_id": "coverage-fixture-7",
+            "checkpoint": "00000000-0000-0000-0000-00000000006b",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000cf",
+            "dataset": "coverage"
+          },
+          {
+            "file_id": "elections-fixture-6",
+            "checkpoint": "00000000-0000-0000-0000-00000000006a",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000ce",
+            "dataset": "elections"
+          },
+          {
+            "file_id": "payroll_items-fixture-14",
+            "checkpoint": "00000000-0000-0000-0000-000000000072",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d6",
+            "dataset": "payroll_items"
+          },
+          {
+            "file_id": "payroll_items-fixture-15",
+            "checkpoint": "00000000-0000-0000-0000-000000000073",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d7",
+            "dataset": "payroll_items"
+          },
+          {
+            "file_id": "rates-fixture-8",
+            "checkpoint": "00000000-0000-0000-0000-00000000006c",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d0",
+            "dataset": "rates"
+          },
+          {
+            "file_id": "rates-fixture-9",
+            "checkpoint": "00000000-0000-0000-0000-00000000006d",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d1",
+            "dataset": "rates"
+          }
+        ]
+      },
+      {
+        "rule": "CARRIER_PREMIUM",
+        "service_month": "2023-03-01",
+        "known_at": "2023-07-01 00:00:00+00:00",
+        "run_id": "7b47bb65-f2f6-458d-9ce6-d63fae92b597",
+        "exception_id": "42478be03fe3f6ded2a9bbfe746174fb",
+        "outcome": "supported_discrepancy",
+        "expected_cents": 92003,
+        "observed_cents": 50001,
+        "signed_cents": -42002,
+        "status": "reopened",
+        "label": "Reopened",
+        "files": [
+          {
+            "file_id": "carrier_adjustments-fixture-16",
+            "checkpoint": "00000000-0000-0000-0000-000000000074",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d8",
+            "dataset": "carrier_adjustments"
+          },
+          {
+            "file_id": "carrier_lines-fixture-11",
+            "checkpoint": "00000000-0000-0000-0000-00000000006f",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d3",
+            "dataset": "carrier_lines"
+          },
+          {
+            "file_id": "coverage-fixture-7",
+            "checkpoint": "00000000-0000-0000-0000-00000000006b",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000cf",
+            "dataset": "coverage"
+          },
+          {
+            "file_id": "elections-fixture-17",
+            "checkpoint": "00000000-0000-0000-0000-000000000075",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d9",
+            "dataset": "elections"
+          },
+          {
+            "file_id": "elections-fixture-6",
+            "checkpoint": "00000000-0000-0000-0000-00000000006a",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000ce",
+            "dataset": "elections"
+          },
+          {
+            "file_id": "payroll_items-fixture-14",
+            "checkpoint": "00000000-0000-0000-0000-000000000072",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d6",
+            "dataset": "payroll_items"
+          },
+          {
+            "file_id": "payroll_items-fixture-15",
+            "checkpoint": "00000000-0000-0000-0000-000000000073",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d7",
+            "dataset": "payroll_items"
+          },
+          {
+            "file_id": "rates-fixture-8",
+            "checkpoint": "00000000-0000-0000-0000-00000000006c",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d0",
+            "dataset": "rates"
+          },
+          {
+            "file_id": "rates-fixture-9",
+            "checkpoint": "00000000-0000-0000-0000-00000000006d",
+            "ingestion_run": "00000000-0000-0000-0000-0000000000d1",
+            "dataset": "rates"
+          }
+        ]
+      }
+    ]
+  }
+]

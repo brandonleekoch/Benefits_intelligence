@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{{ pages[page] }} · Benefits Intelligence</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+  <script defer src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to dashboard</a>
+<div class="shell">
+  <aside class="sidebar">
+    <header class="identity"><span class="mark" aria-hidden="true">BI</span><div><strong>Benefits<br> Intelligence</strong></div></header>
+    <nav aria-label="Dashboard pages">
+      {% for key,name in pages.items() %}
+      <a href="{{ url_for('dashboard', page=key, run=context.run_id, month=filters.month) }}"
+         {% if key == page %}aria-current="page"{% endif %}><span class="nav-dot" aria-hidden="true"></span>{{ name }}</a>
+      {% endfor %}
+    </nav>
+    <div class="sidebar-footer"><span class="mode-dot" aria-hidden="true"></span>{% if mode == 'demo' %}Portfolio demo{% else %}PostgreSQL reporting{% endif %}
+      <span class="synthetic">Synthetic data</span>
+    </div>
+  </aside>
+  <main id="main" class="main">
+    <header class="topbar"><span>Analytics <span class="slash">/</span> {{ pages[page] }}</span>
+      <label class="theme-label">Theme <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    </header>
+    <div class="body">
+      <div class="page-heading"><div><h1>{{ pages[page] }}</h1><p>{{ context.profile|capitalize }} profile · {{ filters.month }} service month</p></div>
+        <div class="health"><span aria-hidden="true"></span> Pipeline succeeded</div>
+      </div>
+      <section class="context" aria-label="Reporting context">
+        <div><small>Validated reporting period</small><strong>{{ context.start_month }} → {{ context.end_month }}</strong><small>End exclusive</small></div>
+        <div><small>Business-effective date</small><strong>{{ filters.month }}</strong><small>Month-start basis</small></div>
+        <div><small>Knowledge cutoff</small><strong>{{ context.known_at|replace("T", " ") }}</strong><small>UTC</small></div>
+        <div><small>Source scope</small><strong>{{ context.profile|capitalize }} warehouse</strong><small>Committed synthetic data</small></div>
+      </section>
+      <details class="run-details"><summary>Run identifiers and scope</summary>
+        <dl><dt>Pipeline run</dt><dd>{{ context.pipeline_id }}</dd><dt>Reconciliation run</dt><dd>{{ context.run_id }}</dd>
+        <dt>dbt invocation</dt><dd>{{ context.dbt_invocation }}</dd><dt>Last successful processing</dt><dd>{{ context.finished_at }}</dd>
+        <dt>Original knowledge cutoff</dt><dd>{{ context.original_known_at }}</dd><dt>Exported</dt><dd>{{ context.exports_at }}</dd></dl>
+        <p>Month selection changes the view within this publication. Rebuilding a different historical cutoff requires another validated run.</p>
+      </details>
+      <form method="get" class="filters" id="filters">
+        <label>Analytical run<select name="run" id="run">
+          {% for entry in catalog %}<option value="{{ entry.context.run_id }}" {% if entry.context.run_id == context.run_id %}selected{% endif %}>{{ entry.context.profile|capitalize }} · {{ entry.context.start_month[:7] }} to {{ entry.context.end_month[:7] }} (exclusive)</option>{% endfor %}
+        </select></label>
+        {% for dimension,(options,default) in dimensions.items() %}
+        <label>{{ {'month':'Service month','employer':'Employer','flow':'Financial flow','outcome':'Evidence outcome','case_status':'Exception status','file':'Source file'}.get(dimension,dimension|label) }}
+          <select name="{{ dimension }}" id="{{ dimension }}">
+          {% if default == "" %}<option value="">All</option>{% endif %}
+          {% for option in options %}
+          <option value="{{ option }}" {% if filters[dimension]|string == option|string %}selected{% endif %}>
+            {% if dimension == 'employer' %}Employer {{ option }}{% elif dimension == 'carrier' %}Carrier {{ option }}{% elif dimension in ('flow','outcome','case_status','category','tier','source') %}{{ option|label }}{% else %}{{ option }}{% endif %}
+          </option>
+          {% endfor %}
+          </select>
+        </label>
+        {% endfor %}
+        <button type="submit">Apply filters</button>
+      </form>
+      {% if content.notice %}
+      <div class="evidence" role="note"><strong>Evidence scope</strong><span>{{ content.notice }}</span></div>
+      {% endif %}
+      {% if content.counts %}
+      <section class="kpis" aria-label="Key metrics">
+        {% for label,value,field in content.counts %}<article class="kpi{% if value is none %} unavailable{% endif %}"><p>{{ label }}</p><strong>{{ value|display(field) }}</strong></article>{% endfor %}
+      </section>
+      {% endif %}
+      {% if content.charts %}
+      <section class="charts" aria-label="Charts">
+        {% for chart in content.charts %}
+        <article class="panel"><h2>{{ chart.name }}</h2>
+          {% if chart.rows %}
+          <div class="chart" data-chart='{{ chart|tojson }}' aria-label="{{ chart.name }}">
+            <canvas role="img" aria-label="{{ chart.name }}"></canvas><output hidden></output>
+            <div class="chart-legend">
+              {% for field in chart.fields %}<button class="series" type="button" aria-pressed="true" data-series="{{ field }}"><i class="series-{{ loop.index0 }}"></i>{{ field|label }}</button>{% endfor %}
+            </div>
+          </div>
+          {% else %}<p class="empty">No data for this selection.</p>{% endif %}
+        </article>
+        {% endfor %}
+      </section>
+      {% endif %}
+      {% if content.scenarios %}
+      <section class="panel scenarios"><h2>Controlled reconciliation lab</h2><p>Complete-evidence PostgreSQL fixtures with their own run identifiers. These amounts are separate from the selected profile.</p>
+        <div class="scenario-tabs" role="group" aria-label="Choose a controlled scenario">
+        {% for item in content.scenarios %}<button type="button" data-scenario="scenario-{{ loop.index }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ item.title }}</button>{% endfor %}
+        </div>
+        {% for item in content.scenarios %}
+        <div id="scenario-{{ loop.index }}" class="scenario" {% if not loop.first %}hidden{% endif %}>
+          <h3>{{ item.title }}</h3><p>{{ item.explanation }}</p>
+          <table><thead><tr><th>Stage</th><th>Expected</th><th>Observed</th><th>Variance</th><th>Evidence</th><th>Exception status</th></tr></thead>
+          <tbody>{% for case in item.cases %}<tr><td>{{ case.label }}</td><td>{{ case.expected_cents|display('expected_cents') }}</td><td>{{ case.observed_cents|display('observed_cents') }}</td><td>{{ case.signed_cents|display('signed_cents') }}</td><td>{{ case.outcome|label }}</td><td>{{ case.status|default('')|label }}</td></tr>{% endfor %}</tbody></table>
+          <details><summary>Fixture run and source lineage</summary>
+            {% for case in item.cases %}<p>{{ case.rule }} · {{ case.service_month }} · {{ case.known_at }} · <code>{{ case.run_id }}</code></p>
+            {% for file in case.files %}<p><code>{{ file.file_id }}</code> · checkpoint <code>{{ file.checkpoint }}</code></p>{% endfor %}{% endfor %}
+          </details>
+        </div>
+        {% endfor %}
+      </section>
+      {% endif %}
+      {% if content.lineage %}
+      <section class="panel"><h2>How a metric is traced</h2>
+      <ol class="lineage"><li>Raw delivery</li><li>Ingestion checkpoint</li><li>Warehouse</li><li>dbt mart</li><li>Reconciliation rule</li><li>BI metric</li></ol></section>
+      {% endif %}
+      {% for block in content.tables %}
+      <section class="panel data-panel"><h2>{{ block.name }}</h2>
+        {% if block.rows %}
+        <div class="scroll-table" tabindex="0"><table><thead><tr>{% for field in block.fields %}<th scope="col">{{ field|label }}</th>{% endfor %}</tr></thead>
+          <tbody>{% for row in block.rows %}<tr>{% for field in block.fields %}<td>
+            {% if field == 'exception_id' and page == 'reconciliation' and mode == 'full' %}
+              <a href="{{ url_for('dashboard',page='lineage',run=context.run_id,month=filters.month,exception=row.get(field)) }}">{{ row.get(field) }}</a>
+            {% else %}{{ row.get(field)|display(field) }}{% endif %}
+          </td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+        <div class="pagination"><button type="button" data-prev>Previous</button><output></output><button type="button" data-next>Next</button></div>
+        {% else %}<p class="empty">No records available for this selection.</p>{% endif %}
+      </section>
+      {% endfor %}
+    </div>
+  </main>
+</div>
+</body>
+</html>

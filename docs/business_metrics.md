@@ -43,3 +43,21 @@ The premium comparison checks carrier line evidence for the period and conservat
 | Due delivery completion | Same report, source, dataset and period | Scheduled files received by cutoff divided by scheduled files due by cutoff. General receipt counts include unscheduled deliveries |
 
 Financial charts need one run, one compatible financial rule grain and an explicit evidence outcome filter. Drill through employer, carrier, service month and exception ID. All monetary amounts are synthetic cents. See [reconciliation rules](reconciliation_rules.md) for evidence precedence and deduplication.
+
+## BI semantic interface
+
+Every BI projection retains the publication run and its knowledge cutoff. Apply one service month for population and inventory KPIs. A date filter within a publication changes the view, and a different knowledge cutoff requires a different validated run.
+
+| BI metric | Identifier and source | Grain and aggregation |
+|---|---|---|
+| Observed employer groups | observed_employer_groups from mart_executive_intelligence | One employer flag per month. Sum only within a month |
+| Population and participation | observed_active_employees, eligible_employees, covered_employees and covered_eligible_employees from the executive and enrollment marts | Distinct employer-month source counts. Divide covered eligible by eligible across comparable employer groups and use null for no denominator |
+| Coverage mix | coverage_months from mart_enrollment_mix | Employer, month, category and tier. Sum coverage identity-months. Category counts cannot establish the number of unique people |
+| Expected and observed premiums | expected_premium_cents and invoiced_premium_cents from mart_billing_intelligence | Employer and service month. Carrier detail exposes invoices at employer-carrier-month grain without introducing expected premium cross-joins |
+| Insurance and account contributions | insurance_deduction_cents, insurance_contribution_cents, account_deduction_cents and account_contribution_cents from the billing mart | Separate flows, additive cents within compatible slices. Amounts of unknown completeness remain marked and missing amounts remain null |
+| Adjustments | adjustment_cents from mart_adjustment_posting | Employer, service month, posting month and source. Use source-specific trends |
+| Open and resolved operations | opened_cases, resolved_cases, open_at_month_end and resolution_seconds from mart_operational_intelligence | Employer, month and category. Divide observed resolved-case elapsed seconds by resolved cases. Month-end inventory is nonadditive across months |
+| Supported and preliminary exposure | signed_cents, absolute_cents, over_cents and under_cents from reconciliation.published_results | One rule and run with available employer, carrier and evidence filters. Diagnostics excluded from exposure. No eligible monetary observation remains null |
+| Delivery and freshness | expected_files, received_files, missing_files, last_receipt and evidence_status from mart_data_observability | Dataset and reporting period. Synthetic receipt time is distinct from recorded processing timestamps |
+
+The reconciliation page can identify groups with all measured differences equal to zero and groups containing nonzero differences using the gross residual. It cannot count individual nonzero identities within a mixed pre-aggregated group. Full-mode record references are bounded and its operational history reports the actual run context.

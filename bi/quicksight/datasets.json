@@ -1,0 +1,59 @@
+{
+  "kind": "Conceptual mapping, not an AWS API request",
+  "datasets": [
+    {
+      "name": "Observed employer months",
+      "source_sql": "observed_monthly.sql",
+      "grain": ["run_id", "employer_key", "service_month"],
+      "import_mode": "SPICE",
+      "fields": {
+        "run_id": "STRING", "profile": "STRING", "knowledge_at": "DATETIME",
+        "employer_key": "STRING", "service_month": "DATETIME", "eligible_employees": "INTEGER",
+        "covered_employees": "INTEGER", "expected_premium_cents": "DECIMAL",
+        "invoiced_premium_cents": "DECIMAL", "billed_fee_cents": "DECIMAL",
+        "premium_comparison_status": "STRING"
+      }
+    },
+    {
+      "name": "Rule and evidence results",
+      "source_sql": "reconciliation_rule_monthly.sql",
+      "grain": ["run_id", "employer_key", "carrier_key", "service_month", "rule", "outcome"],
+      "import_mode": "SPICE",
+      "fields": {
+        "run_id": "STRING", "profile": "STRING", "knowledge_at": "DATETIME",
+        "employer_key": "STRING", "carrier_key": "STRING", "service_month": "DATETIME",
+        "rule": "STRING", "outcome": "STRING", "comparisons": "INTEGER",
+        "supported_over_cents": "DECIMAL", "supported_under_cents": "DECIMAL",
+        "supported_net_cents": "DECIMAL", "supported_gross_cents": "DECIMAL",
+        "preliminary_net_cents": "DECIMAL"
+      }
+    }
+  ],
+  "parameters": {
+    "ReportingRun": {"type": "String", "selection": "single", "filter": "run_id"},
+    "ServiceMonth": {"type": "Datetime", "selection": "single", "filter": "service_month"},
+    "FinancialRule": {"type": "String", "selection": "single", "filter": "rule"}
+  },
+  "calculations": {
+    "Observed premium USD": "sum({invoiced_premium_cents}) / 100.0",
+    "Supported gross USD": "sum({supported_gross_cents}) / 100.0"
+  },
+  "analysis": {
+    "Executive": ["Employer groups KPI", "Population by month", "Observed invoice comparison"],
+    "Billing": ["Observed carrier premiums", "Administration fees separately"],
+    "Reconciliation": ["Rule and outcome counts", "Supported gross and net separately", "Preliminary residual"],
+    "Enrollment": ["Employer-month participation", "Coverage mix"],
+    "Eligibility": ["Active employees", "Coverage transitions"],
+    "Operations": ["Opened versus resolved cohorts", "Month-end inventory"],
+    "Observability": ["File evidence", "Pipeline stages"],
+    "Lineage": ["Restricted drill-through to publication and source references"]
+  },
+  "refresh": {
+    "type": "Full SPICE refresh after successful immutable publication",
+    "alternative": "Direct query against the same curated datasets"
+  },
+  "row_access": {
+    "permissions_grain": ["GroupName", "employer_key"],
+    "policy": "Permit explicitly assigned employers per group. Unattributed groups belong to operations."
+  }
+}
