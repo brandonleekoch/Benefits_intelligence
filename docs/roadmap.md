@@ -6,4 +6,4 @@
 4. Local dbt star schema, source-aware marts, historical tests, incremental models, and metric definitions.
 5. Exact-cent reconciliation, auditable exceptions and local pipeline observability.
 6. Build BI reporting over the versioned reconciliation, exception and completeness marts.
-7. Package the final portfolio walkthrough and consider optional owner-approved cloud validation. Preserve local zero-cost reproducibility.
+7. Final portfolio case study, demonstration, interview curriculum and reproducibility review. Public hosting, tagging and live cloud validation are separate owner decisions.

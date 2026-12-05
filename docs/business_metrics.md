@@ -61,3 +61,7 @@ Every BI projection retains the publication run and its knowledge cutoff. Apply 
 | Delivery and freshness | expected_files, received_files, missing_files, last_receipt and evidence_status from mart_data_observability | Dataset and reporting period. Synthetic receipt time is distinct from recorded processing timestamps |
 
 The reconciliation page can identify groups with all measured differences equal to zero and groups containing nonzero differences using the gross residual. It cannot count individual nonzero identities within a mixed pre-aggregated group. Full-mode record references are bounded and its operational history reports the actual run context.
+
+## Portfolio reading order
+
+Start with the employer-month definitions for population and eligibility. Use the billing and adjustment definitions to choose the transaction grain before comparing money. For discrepancy and exposure, keep one reconciliation rule and one run in scope. A count of zero supported discrepancies is distinct from an unavailable supported amount. The [worked SQL](../sql/bi_examples.sql) and [portfolio lineage example](../sql/portfolio_lineage.sql) connect those conventions to the dashboard.

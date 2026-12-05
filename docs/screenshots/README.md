@@ -5,6 +5,8 @@ These JPEGs were captured by Playwright in local Chromium from the running appli
 | Capture | Mode | Viewport |
 |---|---|---|
 | [Executive Overview](executive-light.jpg) | Development demo, light | 1440 × 1040 |
+| [Billing Intelligence](billing-light.jpg) | Development demo, insurance flow | 1440 × 1040 |
+| [Lineage and Investigation](lineage-light.jpg) | Development demo, bounded source and model lineage | 1440 × 1040 |
 | [Reconciliation Center](reconciliation-dark.jpg) | Small demo, dark, controlled resolution and reopening selected | 1440 × 1040 |
 | [Data Observability](observability-full.jpg) | Development full PostgreSQL reader | 1440 × 1040 |
 | [Enrollment on mobile](enrollment-mobile.jpg) | Development demo with a benefit category selected, light | 390 × 844 |

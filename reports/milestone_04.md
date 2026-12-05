@@ -154,28 +154,28 @@ The locked dbt-snowflake 1.11.6 adapter parsed the complete graph with placehold
 | `uv run --locked dbt parse --profiles-dir . --no-partial-parse --vars '{end_month: "2023-07-01"}'` (parse) | 0 | 5.97 |
 | `uv run --locked dbt compile --profiles-dir . --vars '{end_month: "2023-07-01"}'` (compile) | 0 | 4.188 |
 | `uv run --locked dbt build --profiles-dir . --full-refresh --vars '{end_month: "2023-07-01"}'` (small-build) | 0 | 8.535 |
-| `/workspace/Benefits_intelligence/.venv/bin/python dbt/benefits_intelligence/collect_validation.py inventory` (small-inventory) | 0 | 0.818 |
-| `/workspace/Benefits_intelligence/.venv/bin/python dbt/benefits_intelligence/validate_incremental.py` (fixture) | 0 | 11.659 |
+| `"$REPO_ROOT"/.venv/bin/python dbt/benefits_intelligence/collect_validation.py inventory` (small-inventory) | 0 | 0.818 |
+| `"$REPO_ROOT"/.venv/bin/python dbt/benefits_intelligence/validate_incremental.py` (fixture) | 0 | 11.659 |
 | `uv run --locked --extra ingestion python dbt/benefits_intelligence/import_delivery_metadata.py` (dev-import) | 0 | 0.232 |
 | `uv run --locked dbt build --profiles-dir . --full-refresh` (dev-build) | 0 | 25.465 |
-| `/workspace/Benefits_intelligence/.venv/bin/python dbt/benefits_intelligence/collect_validation.py inventory` (dev-inventory) | 0 | 5.271 |
+| `"$REPO_ROOT"/.venv/bin/python dbt/benefits_intelligence/collect_validation.py inventory` (dev-inventory) | 0 | 5.271 |
 | `uv run --locked dbt test --profiles-dir .` (dbt-tests) | 0 | 17.493 |
 | `uv run --locked dbt run --profiles-dir . --select stg_enrollment__coverage` (learn-stage) | 0 | 4.065 |
 | `uv run --locked dbt build --profiles-dir . --select +dim_employee --indirect-selection cautious` (learn-dimension) | 0 | 2.994 |
 | `uv run --locked dbt docs generate --profiles-dir .` (docs) | 0 | 5.113 |
 | `uv run --locked dbt compile --profiles-dir . --select warehouse_exercises` (learn-analysis) | 0 | 2.203 |
 | `docker exec -i benefits-m2-postgres psql -U postgres -d benefits_wh_dev -v ON_ERROR_STOP=1 -f - < dbt/benefits_intelligence/target/compiled/benefits_intelligence/analyses/warehouse_exercises.sql` (learn-sql) | 0 | 3.167 |
-| `/workspace/Benefits_intelligence/.venv/bin/python dbt/benefits_intelligence/collect_validation.py explain` (explain) | 0 | 0.518 |
-| `/workspace/Benefits_intelligence/.venv/bin/python dbt/benefits_intelligence/collect_validation.py fingerprint` (fingerprint-before) | 0 | 0.929 |
+| `"$REPO_ROOT"/.venv/bin/python dbt/benefits_intelligence/collect_validation.py explain` (explain) | 0 | 0.518 |
+| `"$REPO_ROOT"/.venv/bin/python dbt/benefits_intelligence/collect_validation.py fingerprint` (fingerprint-before) | 0 | 0.929 |
 | `uv run --locked dbt run --profiles-dir . --select fact_enrollment_event ` (dev-incremental) | 0 | 2.587 |
-| `/workspace/Benefits_intelligence/.venv/bin/python dbt/benefits_intelligence/collect_validation.py fingerprint` (fingerprint-incremental) | 0 | 0.918 |
+| `"$REPO_ROOT"/.venv/bin/python dbt/benefits_intelligence/collect_validation.py fingerprint` (fingerprint-incremental) | 0 | 0.918 |
 | `uv run --locked dbt run --profiles-dir . --select fact_enrollment_event ` (dev-repeat) | 0 | 2.589 |
-| `/workspace/Benefits_intelligence/.venv/bin/python dbt/benefits_intelligence/collect_validation.py fingerprint` (fingerprint-repeat) | 0 | 0.996 |
+| `"$REPO_ROOT"/.venv/bin/python dbt/benefits_intelligence/collect_validation.py fingerprint` (fingerprint-repeat) | 0 | 0.996 |
 | `uv run --locked dbt run --profiles-dir . --select fact_enrollment_event --full-refresh` (dev-full-refresh) | 0 | 2.659 |
-| `/workspace/Benefits_intelligence/.venv/bin/python dbt/benefits_intelligence/collect_validation.py fingerprint` (fingerprint-full-refresh) | 0 | 0.966 |
+| `"$REPO_ROOT"/.venv/bin/python dbt/benefits_intelligence/collect_validation.py fingerprint` (fingerprint-full-refresh) | 0 | 0.966 |
 | `uv run --locked --extra ingestion python dbt/benefits_intelligence/import_delivery_metadata.py` (enterprise-import) | 0 | 0.245 |
 | `uv run --locked dbt build --profiles-dir . --full-refresh --vars '{end_month: "2023-03-01", knowledge_at: "2023-03-08 00:00:00"}' --select +mart_billing_intelligence +mart_data_observability` (enterprise-build) | 0 | 6.98 |
-| `/workspace/Benefits_intelligence/.venv/bin/python dbt/benefits_intelligence/collect_validation.py inventory` (enterprise-inventory) | 0 | 0.231 |
+| `"$REPO_ROOT"/.venv/bin/python dbt/benefits_intelligence/collect_validation.py inventory` (enterprise-inventory) | 0 | 0.231 |
 | `uv run --locked --extra ingestion pytest` (pytest) | 0 | 31.416 |
 | `BENEFITS_DBT_SCHEMA=m4_incremental_fixture dbt run --profiles-dir . --vars '{warehouse_schema: m4_incremental_fixture_source}' --select stg_enrollment__elections fact_enrollment_event` | 0 | 4.282 |
 | `BENEFITS_DBT_SCHEMA=m4_incremental_fixture dbt run --profiles-dir . --vars '{warehouse_schema: m4_incremental_fixture_source}' --select fact_enrollment_event` | 0 | 2.356 |
