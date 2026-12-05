@@ -33,14 +33,16 @@ Execute or adapt commands below. The [SQL analysis](../../dbt/benefits_intellige
 
 ```sh
 uv run --locked dbt debug --profiles-dir .
-uv run --locked dbt run --profiles-dir . --select stg_enrollment__coverage
+BENEFITS_DBT_SCHEMA=benefits_lab uv run --locked dbt run --profiles-dir . --select stg_enrollment__coverage
 uv run --locked dbt compile --profiles-dir . --select stg_enrollment__coverage
-uv run --locked dbt build --profiles-dir . --select +dim_employee
+BENEFITS_DBT_SCHEMA=benefits_lab uv run --locked dbt build --profiles-dir . --select +dim_employee --indirect-selection cautious
 uv run --locked dbt run --profiles-dir . --select fact_enrollment_event
 uv run --locked dbt run --profiles-dir . --select fact_enrollment_event
 uv run --locked dbt docs generate --profiles-dir .
 uv run --locked dbt compile --profiles-dir . --select warehouse_exercises
 ```
+
+The stage and dimension exercises use the isolated `benefits_lab` schema. Replacing a PostgreSQL table model can drop dependent views, so use a complete graph build when changing the reporting context.
 
 For exercise 5, create a local practice model containing:
 
