@@ -184,6 +184,18 @@ def test_premium_payroll_correction_replay_and_lineage(databases, tmp_path):  # 
     assert carrier["signed_cents"] == -42002
     assert carrier["correction_cents"] == 42002
     assert trace(target, identity)["exception"]["status"] == "reopened"
+    fixture.emit(
+        "employment_events",
+        "2023-07-02T00:00:00",
+        {
+            "event_type": "termination",
+            "effective_on": "2023-03-01",
+        },
+    )
+    assert load(target, source)["outcomes"] == {"inserted": 1}
+    ended = evaluate(target, march("2023-08-01T00:00:00Z"))
+    assert by_rule(target, ended)["CARRIER_PREMIUM"]["signed_cents"] == 50001
+    assert trace(target, identity)["exception"]["reason"] == "coverage_ended_or_waived"
 
 
 def test_conflicting_tier_and_incomplete_source(databases, tmp_path):  # noqa: F811
@@ -231,6 +243,44 @@ def test_invoice_controls_and_exposure_deduplication(databases, tmp_path):  # no
     ).fetchall()
     assert {row["rule"]: row["gross"] for row in totals}["CARRIER_HEADER"] is None
     assert {row["rule"]: row["gross"] for row in totals}["ADMIN_HEADER"] == 9
+    when = "2023-03-01T00:00:00"
+    for identity, decision in ((2, "elected"), (3, "waived")):
+        fixture.emit(
+            "elections", when, {"election_id": identity, "decision": decision, "tier": "employee"}
+        )
+        fixture.emit(
+            "coverage",
+            when,
+            {
+                "coverage_id": identity,
+                "election_id": identity,
+                "tier": "employee",
+                "expires_on": "2023-04-01",
+            },
+        )
+    fixture.emit(
+        "carrier_lines", when, {"coverage_id": 3, "tier": "employee", "amount_cents": 2000}
+    )
+    assert load(target, source)["outcomes"] == {"inserted": 5}
+    target.execute("DROP TABLE audit.dbt_delivery_observations")
+    controls(target)
+    target.execute("UPDATE warehouse.carrier_invoices SET amount_cents=52001")
+    run = evaluate(target, march())
+    findings = target.execute(
+        """SELECT business_key,reason,signed_cents FROM reconciliation.exception_inventory
+           WHERE rule='CARRIER_PREMIUM' AND last_run_id=%s ORDER BY business_key""",
+        (run,),
+    ).fetchall()
+    assert [(f["business_key"], f["reason"], f["signed_cents"]) for f in findings] == [
+        (2, "missing_carrier_charge", -50001),
+        (3, "unexpected_carrier_charge", 2000),
+    ]
+    missing_deduction = target.execute(
+        """SELECT signed_cents FROM reconciliation.exception_inventory WHERE
+           rule='PAYROLL_EMPLOYEE' AND business_key=2 AND last_run_id=%s""",
+        (run,),
+    ).fetchone()
+    assert missing_deduction["signed_cents"] == -10001
 
 
 def test_classification_precedence_and_pipeline_failure(databases):  # noqa: F811
