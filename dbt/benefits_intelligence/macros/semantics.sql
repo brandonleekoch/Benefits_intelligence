@@ -93,3 +93,7 @@ where calendar_date < {{ date_literal(var('end_month')) }}
 {% macro audit_rule_value() -%}
     {{ 'cast(reasons.value as varchar)' if target.type == 'snowflake' else 'reasons.rule' }}
 {%- endmacro %}
+
+{% macro local_table_statistics() -%}
+    {% if target.type == 'postgres' %}analyze {{ this }}{% endif %}
+{%- endmacro %}

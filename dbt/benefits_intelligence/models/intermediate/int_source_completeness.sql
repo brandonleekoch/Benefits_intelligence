@@ -1,4 +1,4 @@
-{{ config(materialized='table') }}
+{{ config(materialized='table', post_hook=local_table_statistics()) }}
 
 with files as (
     select source_system,dataset,reporting_period,

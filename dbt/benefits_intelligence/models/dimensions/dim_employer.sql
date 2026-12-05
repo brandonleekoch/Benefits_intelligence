@@ -1,4 +1,4 @@
-{{ config(materialized='table') }}
+{{ config(materialized='table', post_hook=local_table_statistics()) }}
 
 with available as (
     select *, row_number() over (

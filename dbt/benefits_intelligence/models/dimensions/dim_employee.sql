@@ -1,4 +1,4 @@
-{{ config(materialized='table') }}
+{{ config(materialized='table', post_hook=local_table_statistics()) }}
 
 select {{ key(['h.employee_id','h.employment_event_id','h.record_version']) }} as employee_key,
        h.employee_id, h.employer_id, h.organization_id, o.department,
