@@ -4,6 +4,8 @@
 
 Enrollment, payroll and carrier invoices arrive on different schedules and can change after the reporting period closes. This independent, AI-assisted portfolio project models that problem with entirely synthetic data. It demonstrates PySpark ingestion, PostgreSQL warehousing, dbt dimensional modeling, exact-cent reconciliation and BI reporting. Late corrections and incomplete inputs remain visible in the numbers people use to make decisions.
 
+**[Launch the live dashboard](https://benefits-intelligence.onrender.com)** · Hosted on Render (synthetic demo; no login required by the application). Free-tier inactivity may cause a cold start.
+
 ![Executive Overview in the running Benefits Intelligence portfolio demo](docs/screenshots/executive-light.jpg)
 
 ## Run the demo
@@ -54,6 +56,6 @@ Development parity matched exact total, employee and employer cents for 38,860 M
 
 ## Boundaries
 
-Full enterprise ingestion and warehouse loading remain incomplete. Development has 72,792 unresolved records, and enterprise payroll detail is unavailable. The dashboard preserves null amounts when the evidence is missing. AWS Glue, Snowflake and QuickSight integrations are prepared for separately authorized validation. Public hosting remains deferred. This independent portfolio does not imply employer endorsement.
+Full enterprise ingestion and warehouse loading remain incomplete. Development has 72,792 unresolved records, and enterprise payroll detail is unavailable. The dashboard preserves null amounts when the evidence is missing. AWS Glue, Snowflake and QuickSight integrations are prepared for separately authorized validation. The lightweight synthetic demo is deployed on Render; full warehouse mode remains local. This independent portfolio does not imply employer endorsement.
 
-[Cloud validation plan](docs/cloud_validation_plan.md) · [Demo deployment preparation](docs/deployment.md) · [License](LICENSE)
+[Cloud validation plan](docs/cloud_validation_plan.md) · [Demo deployment guide](docs/deployment.md) · [License](LICENSE)
