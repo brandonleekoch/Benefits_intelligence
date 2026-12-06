@@ -4,11 +4,13 @@
 
 Enrollment, payroll and carrier invoices arrive on different schedules and can change after the reporting period closes. This independent, AI-assisted portfolio project models that problem with entirely synthetic data. It demonstrates PySpark ingestion, PostgreSQL warehousing, dbt dimensional modeling, exact-cent reconciliation and BI reporting. Late corrections and incomplete inputs remain visible in the numbers people use to make decisions.
 
-**[Launch the live dashboard](https://benefits-intelligence.onrender.com)** · Hosted on Render (synthetic demo; no login required by the application). Free-tier inactivity may cause a cold start.
+**[Live Dashboard](https://benefits-intelligence.onrender.com)** · Synthetic demo on Render
+
+After 15 minutes of inactivity, the free service spins down. The first visit after idle can take about a minute. [Deployment details](docs/deployment.md)
 
 ![Executive Overview in the running Benefits Intelligence portfolio demo](docs/screenshots/executive-light.jpg)
 
-## Run the demo
+## Run the demo locally
 
 With Python 3.12 and [uv](https://docs.astral.sh/uv/) installed, run from the checkout root
 
@@ -52,7 +54,7 @@ Development parity matched exact total, employee and employer cents for 38,860 M
 - [Final validation and reproduction](reports/final_project_validation.md) separates current reruns from prior measured results.
 - [Hands-on curriculum](docs/learning/README.md) progresses from file contracts through SQL, dbt, reconciliation and BI.
 - [Interview preparation](docs/interview_preparation.md), [skills inventory](docs/technical_skills.md) and [project descriptions](docs/portfolio_profile.md) connect discussion points to implementation.
-- [Draft v1.0.0 notes](docs/release_notes_v1.0.0.md) summarize the candidate.
+- [v1.0.0](https://github.com/brandonleekoch/Benefits_intelligence/releases/tag/v1.0.0) is the published stable release. See the [release notes](docs/release_notes_v1.0.0.md).
 
 ## Boundaries
 
